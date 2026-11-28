@@ -107,23 +107,47 @@
         }
     </style>
 
-    <!-- Favicon, PWA Manifest & Open Graph Metadata -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234B1E4A'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23D4A373' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='26'%3ENC%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,{%22name%22:%20%22منيو%20حلواني%20New%20Cookies%22,%20%22short_name%22:%20%22New%20Cookies%22,%20%22start_url%22:%20%22.%22,%20%22display%22:%20%22standalone%22,%20%22background_color%22:%20%22%23FAF6F0%22,%20%22theme_color%22:%20%22%234B1E4A%22,%20%22dir%22:%20%22rtl%22,%20%22lang%22:%20%22ar%22}">
+    <!-- Favicon, PWA Manifest, Open Graph & Twitter Metadata -->
+    <meta name="description" content="المنيو الإلكتروني المحدث لحلواني New Cookies — مخبوزات طازجة وحلويات شرقية وغربية وتورت مناسبات ونواعم في المحمودية والمنشية الجديدة منذ 2017.">
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg">
+    <link rel="apple-touch-icon" href="/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#4B1E4A">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="New Cookies">
+    <meta property="og:site_name" content="New Cookies">
     <meta property="og:title" content="منيو حلواني New Cookies | نيو كوكيز - منذ 2017">
     <meta property="og:description" content="المنيو الإلكتروني المحدث لحلواني New Cookies — مخبوزات طازجة وحلويات شرقية وغربية وتورت مناسبات ونواعم في المحمودية والمنشية الجديدة.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="__OG_PAGE_URL__">
+    <meta property="og:image" content="__OG_IMAGE_URL__">
+    <meta property="og:image:secure_url" content="__OG_IMAGE_URL__">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="1080">
+    <meta property="og:image:alt" content="شعار حلواني New Cookies">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="منيو حلواني New Cookies | نيو كوكيز - منذ 2017">
+    <meta name="twitter:description" content="المنيو الإلكتروني المحدث لحلواني New Cookies — مخبوزات طازجة وحلويات شرقية وغربية وتورت مناسبات ونواعم في المحمودية والمنشية الجديدة.">
+    <meta name="twitter:image" content="__OG_IMAGE_URL__">
+    <script src="/js/store-helpers.js"></script>
 </head>
 <body class="bg-cream text-plumText antialiased overflow-x-clip pb-24 md:pb-0">
+
+    <!-- ==================== BRANDED OPENING SPLASH OVERLAY ==================== -->
+    <div id="app-splash" class="fixed inset-0 z-[80] bg-cream flex flex-col items-center justify-center gap-4 transition-opacity duration-500">
+        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-white p-1 shadow-2xl border-2 border-brandGold/75 flex items-center justify-center overflow-hidden">
+            <img src="/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg" alt="شعار حلواني New Cookies" class="w-full h-full object-contain scale-[1.32]">
+        </div>
+        <p class="font-heading text-sm sm:text-base font-bold text-brandPurple tracking-wide">حلواني ومخبوزات • منذ 2017</p>
+    </div>
 
     <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
     <div id="top-announcement-bar" class="bg-gradient-to-l from-brandPurple-dark via-brandPurple to-brandPurple-dark text-brandGold-light border-b border-brandGold/40 px-4 py-2 text-xs sm:text-sm">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <div class="flex-1 text-center font-bold flex items-center justify-center gap-2 flex-wrap">
-                <span class="bg-brandGold text-brandPurple-dark text-[11px] font-extrabold px-2 py-0.5 rounded-full">طازج يومياً</span>
                 <span id="announcement-bar-text">مخبوزات وحلويات طازجة يومياً من الفرن • أهلاً بكم في فروع حلواني New Cookies</span>
             </div>
             <button type="button" onclick="dismissAnnouncementBar()" aria-label="إغلاق الشريط الإعلاني" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-brandGold hover:text-brandPurple-dark text-white flex items-center justify-center text-xs shrink-0 transition-colors">
@@ -137,10 +161,9 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 gap-2">
                 <!-- Brand Logo Badge -->
-                <a href="#hero" class="flex items-center gap-3 group shrink-0">
-                    <div class="px-3.5 py-1.5 rounded-2xl bg-brandPurple-dark/80 border border-brandGold/50 shadow-inner flex flex-col items-center leading-none">
-                        <span class="font-script text-brandGold text-lg sm:text-xl -mb-1 tracking-wide">New</span>
-                        <span class="font-num font-bold italic text-xl sm:text-2xl text-white drop-shadow-[0_1.5px_0_#D4A373] tracking-tight">Cookies</span>
+                <a href="#hero" class="flex items-center gap-3 group shrink-0" aria-label="الرئيسية - حلواني New Cookies">
+                    <div class="h-14 w-20 sm:h-16 sm:w-24 rounded-2xl bg-white p-0.5 border-2 border-brandGold/80 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform group-hover:scale-105">
+                        <img src="/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg" alt="شعار New Cookies" class="w-full h-full object-contain scale-[1.42]">
                     </div>
                     <span class="hidden sm:inline-block text-xs text-brandGold-light/90 border-s border-brandGold/30 ps-3 font-medium leading-relaxed">
                         حلواني ومخبوزات<br>منذ <span class="font-num font-bold text-brandGold">2017</span>
@@ -225,8 +248,8 @@
                         طعم السعادة في <span class="text-brandGold-dark">كل قطعة</span>
                     </h1>
 
-                    <p class="text-plumText/80 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-                        تصفح المنيو الكامل بالأسعار المحدثة لمخبوزات وحلويات <span class="font-num font-bold text-brandPurple">New Cookies</span> منذ <span class="font-num font-bold text-brandPurple">2017</span> — استعرض أسعار الربع والنص والكيلو، وصمّم تورتة مناسبتك لمعرفة المقاس والسعر المناسب.
+                    <p id="hero-description-text" class="text-plumText/80 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        تصفح المنيو الكامل بالأسعار المحدثة لمخبوزات وحلويات New Cookies منذ 2017 — استعرض أسعار الربع والنص والكيلو، وصمّم تورتة مناسبتك لمعرفة المقاس والسعر المناسب.
                     </p>
 
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-3.5 pt-1">
@@ -416,7 +439,7 @@
                             <span class="text-xs font-bold text-brandGold-dark">الفرع الرئيسي</span>
                             <h3 class="font-heading text-xl font-bold text-brandPurple mt-0.5">المحمودية</h3>
                             <p class="text-sm text-plumText/75 mt-1">المحمودية - بجوار برج سما</p>
-                            <p class="text-xs text-plumText/60 mt-1.5 font-medium"><i class="fa-regular fa-clock text-brandGold-dark me-1"></i>يومياً من 9 صباحاً حتى 12 منتصف الليل</p>
+                            <p class="text-xs text-plumText/60 mt-1.5 font-medium"><i class="fa-regular fa-clock text-brandGold-dark me-1"></i><span data-branch-hours>يومياً من 9 صباحاً حتى 12 منتصف الليل</span></p>
                         </div>
                     </div>
                     <a href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D8%AF%D9%8A%D8%A9+%D8%A8%D8%AC%D9%88%D8%A7%D8%B1+%D8%A8%D8%B1%D8%AC+%D8%B3%D9%85%D8%A7+%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A9" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-cream hover:bg-brandGold text-brandPurple hover:text-brandPurple-dark font-bold text-xs flex items-center justify-center gap-2 border border-brandGold/40 transition-colors">
@@ -434,7 +457,7 @@
                             <span class="text-xs font-bold text-brandGold-dark">الفرع الثاني</span>
                             <h3 class="font-heading text-xl font-bold text-brandPurple mt-0.5">المنشية الجديدة</h3>
                             <p class="text-sm text-plumText/75 mt-1">المنشية الجديدة - شارع برج الشروق</p>
-                            <p class="text-xs text-plumText/60 mt-1.5 font-medium"><i class="fa-regular fa-clock text-brandGold-dark me-1"></i>يومياً من 9 صباحاً حتى 12 منتصف الليل</p>
+                            <p class="text-xs text-plumText/60 mt-1.5 font-medium"><i class="fa-regular fa-clock text-brandGold-dark me-1"></i><span data-branch-hours>يومياً من 9 صباحاً حتى 12 منتصف الليل</span></p>
                         </div>
                     </div>
                     <a href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%8A%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A8%D8%B1%D8%AC+%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D9%82+%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A9" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-cream hover:bg-brandGold text-brandPurple hover:text-brandPurple-dark font-bold text-xs flex items-center justify-center gap-2 border border-brandGold/40 transition-colors">
@@ -462,9 +485,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-brandGold/20 text-center md:text-right">
                 <div>
-                    <div class="inline-flex flex-col items-center md:items-start leading-none mb-3">
-                        <span class="font-script text-brandGold text-2xl -mb-1">New</span>
-                        <span class="font-num italic font-bold text-3xl text-white">Cookies</span>
+                    <div class="inline-flex items-center justify-center md:justify-start mb-3">
+                        <div class="h-16 w-24 rounded-2xl bg-white p-0.5 border-2 border-brandGold/80 shadow-md overflow-hidden">
+                            <img src="/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg" alt="شعار حلواني New Cookies" class="w-full h-full object-contain scale-[1.4]">
+                        </div>
                     </div>
                     <p class="text-sm text-cream/75 max-w-xs mx-auto md:mx-0">
                         حلواني نيو كوكيز — مخبوزات طازجة، حلويات شرقية وغربية، تورت ونواعم منذ 2017.
@@ -707,9 +731,13 @@
                         <i class="fa-solid fa-list-check text-brandGold-dark"></i>
                         <span>إدارة المنيو والأسعار</span>
                     </button>
+                    <button type="button" onclick="switchAdminTab('categories')" data-admintab="categories" class="admin-tab-btn px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-bold text-plumText/70 hover:text-brandPurple flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-layer-group text-brandGold-dark"></i>
+                        <span>إدارة الأقسام وترتيبها</span>
+                    </button>
                     <button type="button" onclick="switchAdminTab('sync')" data-admintab="sync" class="admin-tab-btn px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-bold text-plumText/70 hover:text-brandPurple flex items-center gap-2 shrink-0">
-                        <i class="fa-solid fa-cloud-arrow-up text-brandGold-dark"></i>
-                        <span>المزامنة والإعدادات (Firebase)</span>
+                        <i class="fa-solid fa-sliders text-brandGold-dark"></i>
+                        <span>إعدادات الموقع والمزامنة</span>
                     </button>
                 </div>
 
@@ -733,8 +761,8 @@
                                 <div id="stat-bestsellers" class="font-num text-2xl font-bold text-brandGold-dark mt-1">0</div>
                             </div>
                             <div class="bg-white rounded-2xl p-4 border border-brandGold/25">
-                                <div class="text-xs text-plumText/70 font-bold">أصناف الشوكولاتة</div>
-                                <div id="stat-chocolate" class="font-num text-2xl font-bold text-brandPurple mt-1">0</div>
+                                <div class="text-xs text-plumText/70 font-bold">غير متاح / قريباً</div>
+                                <div id="stat-unavailable-soon" class="font-num text-2xl font-bold text-amber-700 mt-1">0</div>
                             </div>
                         </div>
 
@@ -742,27 +770,28 @@
                         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-brandGold/30 shadow-sm">
                             <h4 class="font-heading text-lg font-bold text-brandPurple mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-circle-plus text-brandGold-dark"></i>
-                                <span>إضافة صنف جديد (لإضافة قسم الشوكولاتة أو أي قسم)</span>
+                                <span>إضافة صنف جديد</span>
                             </h4>
                             <form onsubmit="handleAddNewItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                                 <div class="sm:col-span-4">
-                                    <label class="block text-xs font-bold text-brandPurple mb-1">اسم الصنف *</label>
+                                    <label for="new-item-name" class="block text-xs font-bold text-brandPurple mb-1">اسم الصنف *</label>
                                     <input type="text" id="new-item-name" required placeholder="مثلاً: علبة شوكولاتة بلجيكي" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm">
                                 </div>
                                 <div class="sm:col-span-3">
-                                    <label class="block text-xs font-bold text-brandPurple mb-1">القسم *</label>
-                                    <select id="new-item-category" class="w-full px-3 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm">
-                                        <option value="chocolate">الشوكولاتة</option>
-                                        <option value="bakery">المخبوزات</option>
-                                        <option value="oriental">الحلويات الشرقية</option>
-                                        <option value="western">الحلويات الغربية</option>
-                                        <option value="cakes">التورت</option>
-                                        <option value="nawaeem">النواعم والكوكيز</option>
-                                    </select>
+                                    <label for="new-item-category" class="block text-xs font-bold text-brandPurple mb-1">القسم *</label>
+                                    <select id="new-item-category" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm"></select>
                                 </div>
                                 <div class="sm:col-span-2">
-                                    <label class="block text-xs font-bold text-brandPurple mb-1">السعر (ج.م) *</label>
-                                    <input type="number" id="new-item-price" required min="1" step="1" placeholder="250" class="w-full px-3 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm font-num">
+                                    <label for="new-item-price" class="block text-xs font-bold text-brandPurple mb-1">السعر (ج.م) *</label>
+                                    <input type="number" id="new-item-price" required min="1" step="1" placeholder="250" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm font-num">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label for="new-item-status" class="block text-xs font-bold text-brandPurple mb-1">حالة التوفر</label>
+                                    <select id="new-item-status" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm font-bold text-brandPurple">
+                                        <option value="available">متاح</option>
+                                        <option value="unavailable">غير متاح الآن</option>
+                                        <option value="soon">قريباً</option>
+                                    </select>
                                 </div>
                                 <div class="sm:col-span-3 flex items-center gap-2">
                                     <label class="inline-flex items-center gap-1.5 cursor-pointer bg-cream/70 px-2.5 py-2.5 rounded-xl border border-brandGold/30 text-[11px] font-bold text-brandPurple flex-1 justify-center">
@@ -774,12 +803,12 @@
                                         <span>مميز</span>
                                     </label>
                                 </div>
-                                <div class="sm:col-span-6">
-                                    <label class="block text-xs font-bold text-brandPurple mb-1">رابط الصورة (اختياري)</label>
+                                <div class="sm:col-span-4">
+                                    <label for="new-item-image-url" class="block text-xs font-bold text-brandPurple mb-1">رابط الصورة (اختياري)</label>
                                     <input type="url" id="new-item-image-url" placeholder="https://example.com/photo.jpg" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm font-num">
                                 </div>
-                                <div class="sm:col-span-3">
-                                    <label class="block text-xs font-bold text-brandPurple mb-1">أو ارفع صورة من جهازك</label>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-brandPurple mb-1">أو ارفع صورة</label>
                                     <label class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brandPurple/10 hover:bg-brandPurple/20 text-brandPurple font-bold text-xs cursor-pointer border border-brandPurple/20 transition-colors">
                                         <i class="fa-solid fa-cloud-arrow-up text-brandGold-dark"></i>
                                         <span id="new-item-upload-label" class="truncate">اختر صورة...</span>
@@ -798,21 +827,13 @@
                         <!-- Filter Bar -->
                         <div class="flex flex-wrap items-center gap-2">
                             <input type="text" id="admin-search" oninput="debouncedRenderAdminTable()" placeholder="بحث سريع في المنيو..." class="px-3.5 py-2.5 rounded-xl bg-white border border-brandGold/30 text-sm focus:outline-none focus:border-brandPurple flex-1 min-w-[180px]">
-                            <select id="admin-category-filter" onchange="renderAdminTable()" class="px-3.5 py-2.5 rounded-xl bg-white border border-brandGold/30 text-sm font-bold text-brandPurple focus:outline-none">
-                                <option value="all">كل الأقسام</option>
-                                <option value="bakery">المخبوزات</option>
-                                <option value="oriental">الحلويات الشرقية</option>
-                                <option value="western">الحلويات الغربية</option>
-                                <option value="cakes">التورت</option>
-                                <option value="nawaeem">النواعم والكوكيز</option>
-                                <option value="chocolate">الشوكولاتة</option>
-                            </select>
+                            <select id="admin-category-filter" onchange="renderAdminTable()" aria-label="تصفية حسب القسم" class="px-3.5 py-2.5 rounded-xl bg-white border border-brandGold/30 text-sm font-bold text-brandPurple focus:outline-none"></select>
                         </div>
 
                         <!-- Menu Items Table -->
                         <div class="bg-white rounded-2xl border border-brandGold/25 overflow-hidden shadow-sm">
                             <div class="overflow-x-auto">
-                                <table class="w-full min-w-[560px] text-start border-collapse">
+                                <table class="w-full min-w-[640px] text-start border-collapse">
                                     <thead>
                                         <tr class="bg-brandPurple/5 text-brandPurple text-xs sm:text-sm border-b border-brandGold/20">
                                             <th class="py-3 px-3 font-bold">الصورة</th>
@@ -830,8 +851,106 @@
                         </div>
                     </div>
 
-                    <!-- ===== TAB 2: FIREBASE SYNC & SETTINGS ===== -->
+                    <!-- ===== TAB 2: CATEGORIES ORDER, ADD & DELETE ===== -->
+                    <div id="admin-tab-categories" class="hidden space-y-6">
+                        <!-- Add New Category Form -->
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-brandGold/30 shadow-sm">
+                            <h4 class="font-heading text-lg font-bold text-brandPurple mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-folder-plus text-brandGold-dark"></i>
+                                <span>إضافة قسم جديد</span>
+                            </h4>
+                            <form onsubmit="handleAddNewCategory(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                                <div class="sm:col-span-4">
+                                    <label for="new-cat-name" class="block text-xs font-bold text-brandPurple mb-1">اسم القسم *</label>
+                                    <input type="text" id="new-cat-name" required placeholder="مثلاً: الآيس كريم أو المشروبات" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm">
+                                </div>
+                                <div class="sm:col-span-5">
+                                    <label for="new-cat-subtitle" class="block text-xs font-bold text-brandPurple mb-1">وصف مختصر للقسم</label>
+                                    <input type="text" id="new-cat-subtitle" placeholder="مثلاً: تشكيلة آيس كريم طبيعي ومشروبات مثلجة" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-xs font-bold text-brandPurple mb-1">صورة القسم (اختياري)</label>
+                                    <label class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brandPurple/10 hover:bg-brandPurple/20 text-brandPurple font-bold text-xs cursor-pointer border border-brandPurple/20 transition-colors">
+                                        <i class="fa-solid fa-cloud-arrow-up text-brandGold-dark"></i>
+                                        <span id="new-cat-upload-label" class="truncate">اختر صورة...</span>
+                                        <input type="file" id="new-cat-image-file" accept="image/*" onchange="handleNewCategoryFileUpload(event)" class="hidden">
+                                    </label>
+                                </div>
+                                <div class="sm:col-span-8">
+                                    <label for="new-cat-image-url" class="block text-xs font-bold text-brandPurple mb-1">أو رابط صورة القسم (اختياري)</label>
+                                    <input type="url" id="new-cat-image-url" placeholder="https://example.com/category.jpg" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-brandGold/30 focus:border-brandPurple focus:bg-white focus:outline-none text-sm font-num">
+                                </div>
+                                <div class="sm:col-span-4">
+                                    <button type="submit" class="w-full bg-brandGold hover:bg-brandGold-dark text-brandPurple-dark font-bold py-2.5 px-4 rounded-xl shadow-sm transition-all text-sm flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span>إضافة القسم</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Ordered Categories List -->
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-brandGold/30 shadow-sm space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="font-heading text-lg font-bold text-brandPurple flex items-center gap-2">
+                                        <i class="fa-solid fa-arrows-up-down text-brandGold-dark"></i>
+                                        <span>ترتيب وإدارة الأقسام الحالية</span>
+                                    </h4>
+                                    <p class="text-xs text-plumText/70 mt-0.5">استخدم أسهم الأعلى والأسفل لتغيير ترتيب ظهور الأقسام في الصفحة الرئيسية وتبويبات المنيو، أو احذف أي قسم غير مطلوب.</p>
+                                </div>
+                                <span id="admin-categories-count" class="text-xs font-bold bg-brandPurple/10 text-brandPurple px-3 py-1.5 rounded-xl self-start sm:self-auto">0 أقسام</span>
+                            </div>
+                            <div id="admin-categories-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- ===== TAB 3: SITE SETTINGS & FIREBASE SYNC ===== -->
                     <div id="admin-tab-sync" class="hidden space-y-6">
+                        <!-- Hero Description & Store Opening Hours Settings -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="bg-white rounded-2xl p-5 border-2 border-brandGold/35 shadow-sm space-y-3">
+                                <h4 class="font-heading text-lg font-bold text-brandPurple flex items-center gap-2">
+                                    <i class="fa-solid fa-pen-to-square text-brandGold-dark"></i>
+                                    <span>النص التعريفي في الواجهة الرئيسية</span>
+                                </h4>
+                                <p class="text-xs text-plumText/70">عدّل الفقرة التعريفية الظاهرة أسفل العنوان الرئيسي في أعلى الموقع.</p>
+                                <textarea id="admin-hero-description-input" rows="4" aria-label="النص التعريفي في الواجهة الرئيسية" placeholder="اكتب النص التعريفي هنا..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream/70 border border-brandGold/30 text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-brandPurple focus:bg-white"></textarea>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="saveAdminHeroDescription()" class="flex-1 bg-brandPurple hover:bg-brandPurple-dark text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm transition-colors">
+                                        حفظ النص التعريفي
+                                    </button>
+                                    <button type="button" onclick="resetAdminHeroDescription()" class="px-3.5 py-2.5 bg-cream hover:bg-creamDark text-brandPurple font-bold rounded-xl text-xs transition-colors">
+                                        افتراضي
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border-2 border-brandGold/35 shadow-sm space-y-3">
+                                <h4 class="font-heading text-lg font-bold text-brandPurple flex items-center gap-2">
+                                    <i class="fa-regular fa-clock text-brandGold-dark"></i>
+                                    <span>مواعيد عمل المحل</span>
+                                </h4>
+                                <p class="text-xs text-plumText/70">غيّر مواعيد الفتح والإغلاق؛ ستتحدث شارة "مفتوح الآن" ومواعيد الفروع تلقائياً.</p>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="admin-open-hour" class="block text-xs font-bold text-brandPurple mb-1">ساعة الفتح</label>
+                                        <select id="admin-open-hour" onchange="previewAdminStoreHours()" class="w-full px-3 py-2.5 rounded-xl bg-cream/70 border border-brandGold/30 text-xs sm:text-sm font-bold text-brandPurple focus:outline-none focus:border-brandPurple"></select>
+                                    </div>
+                                    <div>
+                                        <label for="admin-close-hour" class="block text-xs font-bold text-brandPurple mb-1">ساعة الإغلاق</label>
+                                        <select id="admin-close-hour" onchange="previewAdminStoreHours()" class="w-full px-3 py-2.5 rounded-xl bg-cream/70 border border-brandGold/30 text-xs sm:text-sm font-bold text-brandPurple focus:outline-none focus:border-brandPurple"></select>
+                                    </div>
+                                </div>
+                                <div id="admin-hours-preview" class="text-xs font-bold text-brandPurple bg-cream px-3.5 py-2.5 rounded-xl border border-brandGold/30">
+                                    يومياً من 9 صباحاً حتى 12 منتصف الليل
+                                </div>
+                                <button type="button" onclick="saveAdminStoreHours()" class="w-full bg-brandGold hover:bg-brandGold-dark text-brandPurple-dark font-bold py-2.5 rounded-xl text-xs sm:text-sm transition-colors">
+                                    حفظ مواعيد العمل
+                                </button>
+                            </div>
+                        </div>
+
                         <!-- Firebase Connection Status Card -->
                         <div class="bg-white rounded-2xl p-5 border-2 border-brandGold/35 shadow-sm space-y-4">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -870,7 +989,7 @@
                                     <i class="fa-solid fa-file-export text-brandGold-dark"></i>
                                     <span>النسخ الاحتياطي والاستعادة</span>
                                 </h4>
-                                <p class="text-xs text-plumText/70">يمكنك تحميل نسخة احتياطية من المنيو كملف JSON أو استعادتها في أي وقت.</p>
+                                <p class="text-xs text-plumText/70">يمكنك تحميل نسخة احتياطية من المنيو والأقسام والإعدادات كملف JSON أو استعادتها في أي وقت.</p>
                                 <div class="flex flex-wrap gap-2 pt-1">
                                     <button type="button" onclick="exportBackupJson()" class="flex-1 bg-brandPurple/10 hover:bg-brandPurple text-brandPurple hover:text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
                                         <i class="fa-solid fa-download"></i>
@@ -884,7 +1003,7 @@
                                 </div>
                                 <button type="button" onclick="confirmResetDefaults()" class="w-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold py-2.5 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-rotate-left"></i>
-                                    <span>استعادة جميع الأسعار الافتراضية</span>
+                                    <span>استعادة جميع الأسعار والأقسام الافتراضية</span>
                                 </button>
                             </div>
 
@@ -912,14 +1031,7 @@
                                 </h4>
                                 <p class="text-xs text-plumText/70">طبّق زيادة أو خصماً بنسبة مئوية على قسم كامل مع تقريب تلقائي لأقرب 5 جنيهات.</p>
                                 <div class="grid grid-cols-2 gap-2.5">
-                                    <select id="bulk-price-cat" class="px-3 py-2.5 rounded-xl bg-cream/70 border border-brandGold/30 text-xs font-bold text-brandPurple focus:outline-none">
-                                        <option value="oriental">الحلويات الشرقية</option>
-                                        <option value="western">الحلويات الغربية</option>
-                                        <option value="bakery">المخبوزات</option>
-                                        <option value="cakes">التورت</option>
-                                        <option value="nawaeem">النواعم والكوكيز</option>
-                                        <option value="chocolate">الشوكولاتة</option>
-                                    </select>
+                                    <select id="bulk-price-cat" aria-label="اختر القسم لتعديل أسعاره" class="px-3 py-2.5 rounded-xl bg-cream/70 border border-brandGold/30 text-xs font-bold text-brandPurple focus:outline-none"></select>
                                     <input type="number" id="bulk-price-pct" value="5" step="1" placeholder="النسبة % (مثل 5 أو -10)" class="px-3 py-2.5 rounded-xl bg-cream/70 border border-brandGold/30 text-xs font-num focus:outline-none">
                                 </div>
                                 <button type="button" onclick="applyBulkPriceAdjustment()" class="w-full bg-brandGold hover:bg-brandGold-dark text-brandPurple-dark font-bold py-2.5 rounded-xl text-xs sm:text-sm transition-colors">
@@ -964,9 +1076,8 @@
                                 </div>
                                 <div id="qr-print-stage" class="lg:col-span-5 flex justify-center">
                                     <div class="w-60 bg-brandPurple text-white rounded-3xl p-5 ornament-frame border-2 border-brandGold text-center space-y-3 shadow-lg">
-                                        <div class="leading-none">
-                                            <span class="font-script text-brandGold text-xl block -mb-1">New</span>
-                                            <span class="font-num italic font-bold text-2xl">Cookies</span>
+                                        <div class="w-24 h-16 mx-auto rounded-2xl bg-white p-0.5 border-2 border-brandGold/80 overflow-hidden shadow">
+                                            <img src="/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg" alt="شعار New Cookies" class="w-full h-full object-contain scale-[1.4]">
                                         </div>
                                         <div class="bg-white p-2.5 rounded-2xl inline-block mx-auto shadow">
                                             <img decoding="async" loading="lazy" id="qr-card-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="QR Code" class="w-32 h-32 block">
@@ -1007,6 +1118,7 @@
             <div class="relative aspect-[3/2] w-full bg-creamDark overflow-hidden">
                 <img decoding="async" loading="lazy" id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="معاينة المنتج" onerror="handleImgError(this)" class="relative z-[1] w-full h-full object-cover">
                 <span id="lightbox-category" class="absolute z-10 top-3 right-3 bg-brandPurple/90 text-brandGold-light text-xs font-bold px-3.5 py-1.5 rounded-full backdrop-blur-sm"></span>
+                <span id="lightbox-status" class="hidden absolute z-10 bottom-3 right-3 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-lg"></span>
             </div>
             <div class="p-5 sm:p-6 space-y-4 bg-cream/60">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1024,6 +1136,22 @@
                     <span>إغلاق</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- ==================== IOS PWA INSTALL GUIDE MODAL ==================== -->
+    <div id="ios-install-modal" role="dialog" aria-modal="true" aria-label="تثبيت التطبيق على آيفون" onclick="if(event.target === this) closeIosInstallModal()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-brandPurple-dark/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-brandGold/50 text-center space-y-4 animate-fade-up">
+            <div class="w-24 h-20 mx-auto rounded-2xl bg-white p-0.5 border-2 border-brandGold shadow overflow-hidden">
+                <img src="/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg" alt="شعار New Cookies" class="w-full h-full object-contain scale-[1.35]">
+            </div>
+            <h4 class="font-heading text-xl font-bold text-brandPurple">تثبيت منيو New Cookies على هاتفك</h4>
+            <p class="text-xs sm:text-sm text-plumText/80 leading-relaxed">
+                1. اضغط على زر <strong>المشاركة (Share)</strong> أسفل متصفح Safari.<br>
+                2. اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.<br>
+                3. سيظهر شعار New Cookies كتطبيق مباشر على شاشة هاتفك.
+            </p>
+            <button type="button" onclick="closeIosInstallModal()" class="w-full bg-brandPurple hover:bg-brandPurple-dark text-white font-bold py-2.5 rounded-xl text-sm transition-colors">حسناً</button>
         </div>
     </div>
 
@@ -1102,6 +1230,7 @@
             const trimmed = url.trim();
             if (!trimmed) return false;
             if (/^data:image\/(?:jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(trimmed)) return true;
+            if (/^\/assets\/[A-Za-z0-9/_\-.]+$/.test(trimmed) && !trimmed.includes('..')) return true;
             try {
                 const parsed = new URL(trimmed);
                 return parsed.protocol === 'https:';
@@ -1210,7 +1339,7 @@
         };
 
 
-        const CATEGORIES = [
+        const DEFAULT_CATEGORIES = [
             {
                 id: 'bakery',
                 name: 'المخبوزات',
@@ -1249,13 +1378,56 @@
             }
         ];
 
-        const CATEGORY_MAP = CATEGORIES.reduce((acc, c) => {
-            acc[c.id] = c.name;
-            return acc;
-        }, {});
+        let categories = DEFAULT_CATEGORIES.map(c => ({ ...c }));
+        let CATEGORY_MAP = {};
+
+        function rebuildCategoryMap() {
+            CATEGORY_MAP = categories.reduce((acc, c) => {
+                acc[c.id] = c.name;
+                return acc;
+            }, {});
+        }
+        rebuildCategoryMap();
+
+        function serializeCompactCategories(cats) {
+            return (cats || []).map(c => ({
+                id: c.id,
+                name: c.name,
+                subtitle: c.subtitle || '',
+                image: (EMBEDDED_CAT_PHOTOS[c.id] && c.image === EMBEDDED_CAT_PHOTOS[c.id])
+                    ? '__BUILTIN_CAT__'
+                    : c.image
+            }));
+        }
+
+        function hydrateCategories(rawCats) {
+            if (!Array.isArray(rawCats) || rawCats.length === 0) {
+                return DEFAULT_CATEGORIES.map(c => ({ ...c }));
+            }
+            const seen = new Set();
+            const cleaned = [];
+            rawCats.forEach(c => {
+                if (!c || typeof c !== 'object') return;
+                const id = String(c.id || '').trim();
+                const name = String(c.name || '').trim();
+                if (!id || !name || seen.has(id)) return;
+                seen.add(id);
+                const isPlaceholder = !c.image || c.image === '__BUILTIN_CAT__' || !isSafeImageUrl(c.image);
+                const fallbackImg = EMBEDDED_CAT_PHOTOS[id] || EMBEDDED_CAT_PHOTOS.oriental;
+                cleaned.push({
+                    id,
+                    name,
+                    subtitle: String(c.subtitle || '').trim() || ('تشكيلة مميزة من ' + name),
+                    image: isPlaceholder ? fallbackImg : c.image
+                });
+            });
+            return cleaned.length ? cleaned : DEFAULT_CATEGORIES.map(c => ({ ...c }));
+        }
 
         function getDefaultImageForItem(name, category) {
             if (name && CUSTOM_PRODUCT_PHOTOS[name]) return CUSTOM_PRODUCT_PHOTOS[name];
+            const catObj = categories.find(c => c.id === category);
+            if (catObj && catObj.image && isSafeImageUrl(catObj.image)) return catObj.image;
             return EMBEDDED_CAT_PHOTOS[category] || EMBEDDED_CAT_PHOTOS.oriental;
         }
 
@@ -1398,6 +1570,7 @@
                 price: item.price,
                 bestseller: item.bestseller,
                 isByWeight: Boolean(item.isByWeight),
+                status: 'available',
                 available: true,
                 image: getDefaultImageForItem(item.name, item.category)
             }));
@@ -1417,9 +1590,14 @@
         let favorites = [];
         let deferredPwaPrompt = null;
 
+        const DEFAULT_HERO_DESCRIPTION = 'تصفح المنيو الكامل بالأسعار المحدثة لمخبوزات وحلويات New Cookies منذ 2017 — استعرض أسعار الربع والنص والكيلو، وصمّم تورتة مناسبتك لمعرفة المقاس والسعر المناسب.';
+
         let storeSettings = {
             announcementText: 'مخبوزات وحلويات طازجة يومياً من الفرن • أهلاً بكم في فروع حلواني New Cookies',
-            announcementHidden: false
+            announcementHidden: false,
+            heroDescription: DEFAULT_HERO_DESCRIPTION,
+            openHour: 9,
+            closeHour: 24
         };
 
         // Cake Configurator State
@@ -1438,6 +1616,7 @@
         let isAdminAuthenticated = false;
         let activeAdminTab = 'menu';
         let pendingNewItemImageData = '';
+        let pendingNewCategoryImageData = '';
         let editingImageItemId = null;
         let pendingEditorImageData = '';
         let pendingConfirmCallback = null;
@@ -1507,19 +1686,25 @@
         }
 
         function hydrateMenuItems(rawItems) {
+            const fallbackCat = (categories[0] && categories[0].id) ? categories[0].id : 'oriental';
             return (rawItems || []).map(i => {
+                const resolvedCat = CATEGORY_MAP[i.category] ? i.category : fallbackCat;
                 const isPlaceholder = !i.image || i.image === '__BUILTIN__' || !isSafeImageUrl(i.image);
                 const resolvedImg = (isPlaceholder && CUSTOM_PRODUCT_PHOTOS[i.name])
                     ? CUSTOM_PRODUCT_PHOTOS[i.name]
-                    : (isSafeImageUrl(i.image) ? i.image : getDefaultImageForItem(i.name, i.category));
+                    : (isSafeImageUrl(i.image) ? i.image : getDefaultImageForItem(i.name, resolvedCat));
+                const normalizedStatus = window.NewCookiesHelpers
+                    ? window.NewCookiesHelpers.normalizeItemStatus(i)
+                    : (i.available === false ? 'unavailable' : 'available');
                 return {
                     id: String(i.id || ('item_' + Math.random().toString(36).slice(2, 8))),
                     name: String(i.name || '').trim(),
-                    category: CATEGORY_MAP[i.category] ? i.category : 'oriental',
+                    category: resolvedCat,
                     price: Math.max(1, Number(i.price) || 1),
                     isByWeight: Boolean(i.isByWeight),
                     bestseller: Boolean(i.bestseller),
-                    available: i.available !== false,
+                    status: normalizedStatus,
+                    available: normalizedStatus === 'available',
                     image: resolvedImg
                 };
             }).filter(i => i.name.length > 0);
@@ -1530,10 +1715,34 @@
             const menuById = {};
             compactMenuArr.forEach(item => { menuById[item.id] = item; });
             return {
+                categories: serializeCompactCategories(categories),
                 menuItems: compactMenuArr,
                 menuById,
                 updatedAt: Date.now()
             };
+        }
+
+        function applyStoreSettingsPatch(patch) {
+            if (!patch || typeof patch !== 'object') return;
+            if (typeof patch.announcementText === 'string') {
+                storeSettings.announcementText = patch.announcementText;
+            }
+            if (typeof patch.announcementHidden === 'boolean') {
+                storeSettings.announcementHidden = patch.announcementHidden;
+            }
+            if (typeof patch.heroDescription === 'string' && patch.heroDescription.trim()) {
+                storeSettings.heroDescription = patch.heroDescription.trim();
+            }
+            if (patch.openHour !== undefined && patch.openHour !== null) {
+                storeSettings.openHour = window.NewCookiesHelpers
+                    ? window.NewCookiesHelpers.clampHour(patch.openHour, storeSettings.openHour, false)
+                    : storeSettings.openHour;
+            }
+            if (patch.closeHour !== undefined && patch.closeHour !== null) {
+                storeSettings.closeHour = window.NewCookiesHelpers
+                    ? window.NewCookiesHelpers.clampHour(patch.closeHour, storeSettings.closeHour, true)
+                    : storeSettings.closeHour;
+            }
         }
 
         function fbRef(path) {
@@ -1542,7 +1751,7 @@
         }
 
         function syncSingleItemToFirebase(item) {
-            if (!isFirebaseConnected || !fbDb || !fbDbMod || !item) return;
+            if (!isFirebaseConnected || !fbDb || !fbDbMod || !currentAdminUser || !item) return;
             const compact = (CUSTOM_PRODUCT_PHOTOS[item.name] && item.image === CUSTOM_PRODUCT_PHOTOS[item.name])
                 ? { ...item, image: '__BUILTIN__' }
                 : item;
@@ -1565,7 +1774,7 @@
                 showToast('مساحة المتصفح ممتلئة، جرب استخدام روابط صور أخف.', 'error');
             }
 
-            if (isFirebaseConnected && fbDb && fbDbMod) {
+            if (isFirebaseConnected && fbDb && fbDbMod && currentAdminUser) {
                 if (changedItem) {
                     syncSingleItemToFirebase(changedItem);
                 } else {
@@ -1619,23 +1828,22 @@
                 const rawStore = localStorage.getItem(STORAGE_KEY_DATA);
                 if (rawStore) {
                     const parsed = JSON.parse(rawStore);
+                    if (Array.isArray(parsed.categories) && parsed.categories.length) {
+                        categories = hydrateCategories(parsed.categories);
+                        rebuildCategoryMap();
+                    }
                     const rawList = Array.isArray(parsed.menuItems)
                         ? parsed.menuItems
                         : (parsed.menuById && typeof parsed.menuById === 'object' ? Object.values(parsed.menuById) : null);
                     menuItems = rawList && rawList.length ? hydrateMenuItems(rawList) : buildDefaultMenu();
-                    if (parsed.storeSettings && typeof parsed.storeSettings === 'object') {
-                        if (typeof parsed.storeSettings.announcementText === 'string') {
-                            storeSettings.announcementText = parsed.storeSettings.announcementText;
-                        }
-                        if (typeof parsed.storeSettings.announcementHidden === 'boolean') {
-                            storeSettings.announcementHidden = parsed.storeSettings.announcementHidden;
-                        }
-                    }
+                    applyStoreSettingsPatch(parsed.storeSettings);
                 } else {
                     menuItems = buildDefaultMenu();
                 }
             } catch (err) {
                 console.warn('Local store corrupted, falling back to defaults:', err);
+                categories = DEFAULT_CATEGORIES.map(c => ({ ...c }));
+                rebuildCategoryMap();
                 menuItems = buildDefaultMenu();
             }
 
@@ -1700,6 +1908,13 @@
                 dbMod.onValue(dbMod.ref(fbDb, 'newCookiesData'), (snapshot) => {
                     const cloud = snapshot.val();
                     if (!cloud) return;
+                    if (Array.isArray(cloud.categories) && cloud.categories.length) {
+                        categories = hydrateCategories(cloud.categories);
+                        rebuildCategoryMap();
+                        if (activeCategory !== 'all' && activeCategory !== 'bestsellers' && !CATEGORY_MAP[activeCategory]) {
+                            activeCategory = 'all';
+                        }
+                    }
                     const rawCloudItems = (cloud.menuById && typeof cloud.menuById === 'object')
                         ? Object.values(cloud.menuById)
                         : (Array.isArray(cloud.menuItems) ? cloud.menuItems : null);
@@ -1707,18 +1922,17 @@
                         menuItems = hydrateMenuItems(rawCloudItems);
                     }
                     if (cloud.storeSettings && typeof cloud.storeSettings === 'object') {
-                        if (typeof cloud.storeSettings.announcementText === 'string') {
-                            storeSettings.announcementText = cloud.storeSettings.announcementText;
-                        }
-                        if (typeof cloud.storeSettings.announcementHidden === 'boolean') {
-                            storeSettings.announcementHidden = cloud.storeSettings.announcementHidden;
-                        }
+                        applyStoreSettingsPatch(cloud.storeSettings);
                         applySettingsToUI();
                     }
                     try {
                         const existingRaw = localStorage.getItem(STORAGE_KEY_DATA);
                         const existing = existingRaw ? JSON.parse(existingRaw) : {};
-                        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify({ ...existing, ...buildCompactMenuPayload() }));
+                        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify({
+                            ...existing,
+                            ...buildCompactMenuPayload(),
+                            storeSettings: { ...storeSettings }
+                        }));
                     } catch (e) {
                         console.warn('Compact cache mirror error:', e);
                     }
@@ -1751,9 +1965,12 @@
             fbDbMod.update(fbRef('newCookiesData'), payload)
                 .then(() => fbDbMod.update(fbRef('newCookiesData/storeSettings'), {
                     announcementText: storeSettings.announcementText,
-                    announcementHidden: storeSettings.announcementHidden
+                    announcementHidden: storeSettings.announcementHidden,
+                    heroDescription: storeSettings.heroDescription,
+                    openHour: storeSettings.openHour,
+                    closeHour: storeSettings.closeHour
                 }))
-                .then(() => showToast('تم رفع جميع أصناف المنيو وإعدادات العرض إلى Firebase بنجاح!'))
+                .then(() => showToast('تم رفع جميع أصناف المنيو والأقسام وإعدادات العرض إلى Firebase بنجاح!'))
                 .catch((err) => {
                     console.error(err);
                     showToast('فشل الرفع، تأكد من تسجيل الدخول وصلاحيات Rules في Firebase.', 'error');
@@ -1767,12 +1984,14 @@
         }
 
         function refreshAllViews() {
+            syncCategorySelects();
             renderCategories();
             renderMenuTabs();
             renderMenu();
             if (isAdminAuthenticated) {
                 renderAdminStats();
                 renderAdminTable();
+                renderAdminCategoriesList();
             }
         }
 
@@ -1843,9 +2062,14 @@
             const grid = document.getElementById('categories-grid');
             if (!grid) return;
 
-            grid.innerHTML = CATEGORIES.map(cat => {
-                const count = menuItems.filter(i => i.category === cat.id && i.available).length;
-                const badgeText = count > 0 ? `${count} صنف` : 'قريباً';
+            grid.innerHTML = categories.map(cat => {
+                const catItems = menuItems.filter(i => i.category === cat.id);
+                const count = catItems.length;
+                const allSoon = count > 0 && catItems.every(i =>
+                    (window.NewCookiesHelpers ? window.NewCookiesHelpers.normalizeItemStatus(i) : 'available') === 'soon'
+                );
+                const isSoon = count === 0 || allSoon;
+                const badgeText = isSoon ? 'قريباً' : `${count} صنف`;
 
                 return `
                     <button
@@ -1855,7 +2079,7 @@
                     >
                         <div class="relative aspect-[3/2] w-full overflow-hidden bg-creamDark">
                             <img decoding="async" src="${escapeHtml(cat.image)}" alt="${escapeHtml(cat.name)}" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3 start-3 ${count > 0 ? 'bg-brandPurple/90 text-brandGold-light' : 'bg-brandGold text-brandPurple-dark'} text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full shadow">
+                            <span class="absolute top-3 start-3 ${!isSoon ? 'bg-brandPurple/90 text-brandGold-light' : 'bg-brandGold text-brandPurple-dark'} text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full shadow">
                                 ${badgeText}
                             </span>
                         </div>
@@ -1899,7 +2123,7 @@
             const tabs = [
                 { id: 'all', label: 'الكل', icon: 'fa-border-all' },
                 { id: 'bestsellers', label: 'الأكثر مبيعاً', icon: 'fa-fire' },
-                ...CATEGORIES.map(c => ({ id: c.id, label: c.name, icon: '' }))
+                ...categories.map(c => ({ id: c.id, label: c.name, icon: '' }))
             ];
 
             tabsEl.innerHTML = tabs.map(tab => {
@@ -1977,7 +2201,7 @@
             const info = document.getElementById('menu-results-info');
             if (!grid || !info) return;
 
-            let filtered = menuItems.filter(item => item.available);
+            let filtered = menuItems.slice();
 
             if (favoritesOnly) {
                 filtered = filtered.filter(item => favorites.includes(item.id));
@@ -2000,27 +2224,35 @@
                 filtered = [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
             } else if (sortMode === 'price-desc') {
                 filtered = [...filtered].sort((a, b) => Number(b.price) - Number(a.price));
+            } else if (activeCategory === 'all') {
+                const catOrder = new Map(categories.map((c, idx) => [c.id, idx]));
+                filtered = [...filtered].sort((a, b) => {
+                    const ai = catOrder.has(a.category) ? catOrder.get(a.category) : 999;
+                    const bi = catOrder.has(b.category) ? catOrder.get(b.category) : 999;
+                    return ai - bi;
+                });
             }
 
             info.textContent = `عرض ${filtered.length} صنف`;
 
             if (filtered.length === 0) {
-                const isChocolateSoon = activeCategory === 'chocolate' && !searchQuery && !favoritesOnly;
+                const isEmptyCategory = activeCategory !== 'all' && activeCategory !== 'bestsellers' && !searchQuery && !favoritesOnly;
+                const emptyCatName = CATEGORY_MAP[activeCategory] || 'هذا القسم';
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-3xl p-10 text-center border-2 border-brandGold/35 shadow-sm space-y-3">
                         <div class="w-16 h-16 rounded-2xl bg-brandPurple/10 text-brandGold-dark flex items-center justify-center mx-auto text-3xl">
-                            <i class="fa-solid ${isChocolateSoon ? 'fa-gift' : (favoritesOnly ? 'fa-heart' : 'fa-magnifying-glass')}"></i>
+                            <i class="fa-solid ${isEmptyCategory ? 'fa-gift' : (favoritesOnly ? 'fa-heart' : 'fa-magnifying-glass')}"></i>
                         </div>
                         <h3 class="font-heading text-2xl font-bold text-brandPurple">
-                            ${isChocolateSoon ? 'قريباً — قسم الشوكولاتة الفاخرة' : (favoritesOnly ? 'قائمة المفضلة فارغة حالياً' : 'لا توجد أصناف مطابقة للبحث')}
+                            ${isEmptyCategory ? `قريباً — قسم ${escapeHtml(emptyCatName)}` : (favoritesOnly ? 'قائمة المفضلة فارغة حالياً' : 'لا توجد أصناف مطابقة للبحث')}
                         </h3>
                         <p class="text-sm text-plumText/75 max-w-md mx-auto">
-                            ${isChocolateSoon
-                                ? 'نجهز لكم قسماً خاصاً لأفخر أنواع الشوكولاتة وعلب الهدايا. يمكنك إضافة الأصناف فوراً من لوحة تحكم المدير.'
+                            ${isEmptyCategory
+                                ? `نجهز لكم تشكيلة مميزة في قسم ${escapeHtml(emptyCatName)}. يمكنك إضافة الأصناف فوراً من لوحة تحكم المدير.`
                                 : (favoritesOnly ? 'اضغط على أيقونة القلب فوق أي صنف لحفظه هنا والرجوع له بسهولة.' : 'جرب البحث بكلمة أخرى أو تصفح كل أقسام المنيو.')}
                         </p>
-                        ${isChocolateSoon
-                            ? `<button type="button" data-action="open-admin" class="mt-2 bg-brandGold hover:bg-brandGold-dark text-brandPurple-dark font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus me-1"></i> إضافة أصناف الشوكولاتة</button>`
+                        ${isEmptyCategory
+                            ? `<button type="button" data-action="open-admin" class="mt-2 bg-brandGold hover:bg-brandGold-dark text-brandPurple-dark font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus me-1"></i> إضافة أصناف للقسم</button>`
                             : `<button type="button" data-action="reset-filters" class="mt-2 bg-brandPurple text-white font-bold px-5 py-2.5 rounded-xl text-sm">عرض كل الأصناف</button>`
                         }
                     </div>
@@ -2034,13 +2266,21 @@
                 const isFav = favorites.includes(item.id);
                 const isWide = WIDE_PRODUCT_PHOTOS.has(item.name) && item.image === CUSTOM_PRODUCT_PHOTOS[item.name];
                 const safeId = escapeHtml(item.id);
-                const unitHint = item.isByWeight ? 'متوفر بالربع / النص / الكيلو' : (item.category === 'cakes' ? 'تُجهّز طازجة للمناسبات' : 'سعر القطعة / العلبة');
+                const status = window.NewCookiesHelpers ? window.NewCookiesHelpers.normalizeItemStatus(item) : (item.available === false ? 'unavailable' : 'available');
+                const statusMeta = window.NewCookiesHelpers ? window.NewCookiesHelpers.getStatusMeta(status) : { value: status, label: 'متاح', badgeClass: '' };
+                const isUnavailable = status === 'unavailable';
+                const isSoon = status === 'soon';
+                const unitHint = isUnavailable
+                    ? 'غير متاح حالياً'
+                    : (isSoon
+                        ? 'يتوفر قريباً في فروعنا'
+                        : (item.isByWeight ? 'متوفر بالربع / النص / الكيلو' : (item.category === 'cakes' ? 'تُجهّز طازجة للمناسبات' : 'سعر القطعة / العلبة')));
 
                 return `
-                    <div class="group bg-white rounded-3xl overflow-hidden shadow-warm border border-brandGold/25 hover:border-brandGold transition-all duration-300 flex flex-col">
+                    <div data-item-status="${escapeHtml(status)}" class="group bg-white rounded-3xl overflow-hidden shadow-warm border border-brandGold/25 hover:border-brandGold transition-all duration-300 flex flex-col ${isUnavailable ? 'opacity-85' : ''}">
                         <div class="relative aspect-[3/2] w-full overflow-hidden ${isWide ? 'bg-gradient-to-br from-creamDark to-cream' : 'bg-creamDark'}">
                             <button type="button" data-action="open-lightbox" data-id="${safeId}" aria-label="عرض تفاصيل ${escapeHtml(item.name)}" class="block w-full h-full p-0 border-0 bg-transparent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brandGold">
-                                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="handleImgError(this)" class="w-full h-full ${isWide ? 'object-contain group-hover:scale-[1.03]' : 'object-cover group-hover:scale-105'} transition-transform duration-500">
+                                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="handleImgError(this)" class="w-full h-full ${isWide ? 'object-contain group-hover:scale-[1.03]' : 'object-cover group-hover:scale-105'} ${isUnavailable ? 'grayscale-[45%]' : ''} transition-transform duration-500">
                             </button>
                             <span class="pointer-events-none absolute z-10 top-2.5 start-2.5 bg-brandPurple/85 text-brandGold-light text-[11px] font-bold px-2.5 py-1 rounded-full">
                                 ${escapeHtml(CATEGORY_MAP[item.category] || '')}
@@ -2050,6 +2290,10 @@
                             </button>
                             ${item.bestseller
                                 ? `<span class="pointer-events-none absolute z-10 bottom-2.5 start-2.5 bg-brandGold text-brandPurple-dark text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow"><i class="fa-solid fa-star text-[9px]"></i> مميز</span>`
+                                : ''
+                            }
+                            ${status !== 'available'
+                                ? `<span class="pointer-events-none absolute z-10 bottom-2.5 end-2.5 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-md ${statusMeta.badgeClass}">${escapeHtml(statusMeta.label)}</span>`
                                 : ''
                             }
                         </div>
@@ -2083,7 +2327,7 @@
                             </div>
 
                             <div class="pt-2 border-t border-brandGold/20 flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-medium text-plumText/65 truncate">${unitHint}</span>
+                                <span class="text-[11px] font-medium ${isUnavailable ? 'text-red-700 font-bold' : (isSoon ? 'text-amber-700 font-bold' : 'text-plumText/65')} truncate">${unitHint}</span>
                                 <button
                                     type="button"
                                     data-action="open-lightbox"
@@ -2291,6 +2535,18 @@
             imgEl.className = isWide ? 'relative z-[1] w-full h-full object-contain bg-gradient-to-br from-creamDark to-cream' : 'relative z-[1] w-full h-full object-cover';
 
             document.getElementById('lightbox-category').textContent = CATEGORY_MAP[item.category] || '';
+            const statusEl = document.getElementById('lightbox-status');
+            if (statusEl) {
+                const status = window.NewCookiesHelpers ? window.NewCookiesHelpers.normalizeItemStatus(item) : (item.available === false ? 'unavailable' : 'available');
+                if (status !== 'available' && window.NewCookiesHelpers) {
+                    const meta = window.NewCookiesHelpers.getStatusMeta(status);
+                    statusEl.textContent = meta.label;
+                    statusEl.className = 'absolute z-10 bottom-3 right-3 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-lg ' + meta.badgeClass;
+                } else {
+                    statusEl.textContent = '';
+                    statusEl.className = 'hidden absolute z-10 bottom-3 right-3 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-lg';
+                }
+            }
             document.getElementById('lightbox-title').textContent = item.isByWeight ? `${item.name} (${wObj.label})` : item.name;
             document.getElementById('lightbox-price').textContent = formatPrice(item.price * currentW);
 
@@ -2490,9 +2746,34 @@
             }
         }
 
+        function syncCategorySelects() {
+            const addSelect = document.getElementById('new-item-category');
+            const filterSelect = document.getElementById('admin-category-filter');
+            const bulkSelect = document.getElementById('bulk-price-cat');
+            const catOptionsHtml = categories
+                .map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`)
+                .join('');
+
+            if (addSelect) {
+                const prev = addSelect.value;
+                addSelect.innerHTML = catOptionsHtml;
+                if (prev && CATEGORY_MAP[prev]) addSelect.value = prev;
+            }
+            if (filterSelect) {
+                const prev = filterSelect.value || 'all';
+                filterSelect.innerHTML = `<option value="all">كل الأقسام</option>` + catOptionsHtml;
+                filterSelect.value = (prev === 'all' || CATEGORY_MAP[prev]) ? prev : 'all';
+            }
+            if (bulkSelect) {
+                const prev = bulkSelect.value;
+                bulkSelect.innerHTML = catOptionsHtml;
+                if (prev && CATEGORY_MAP[prev]) bulkSelect.value = prev;
+            }
+        }
+
         function switchAdminTab(tabName) {
             activeAdminTab = tabName;
-            ['menu', 'sync'].forEach(t => {
+            ['menu', 'categories', 'sync'].forEach(t => {
                 document.getElementById('admin-tab-' + t)?.classList.toggle('hidden', t !== tabName);
             });
             document.querySelectorAll('.admin-tab-btn').forEach(btn => {
@@ -2502,17 +2783,27 @@
                     : 'admin-tab-btn px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-bold text-plumText/70 hover:text-brandPurple flex items-center gap-2 shrink-0';
             });
 
+            syncCategorySelects();
             if (tabName === 'menu') {
                 renderAdminStats();
                 renderAdminTable();
+            } else if (tabName === 'categories') {
+                renderAdminCategoriesList();
+            } else if (tabName === 'sync') {
+                applySettingsToUI();
             }
         }
 
         function renderAdminStats() {
-            document.getElementById('stat-total').textContent = menuItems.length;
-            document.getElementById('stat-available').textContent = menuItems.filter(i => i.available).length;
-            document.getElementById('stat-bestsellers').textContent = menuItems.filter(i => i.bestseller).length;
-            document.getElementById('stat-chocolate').textContent = menuItems.filter(i => i.category === 'chocolate').length;
+            const getStatus = (i) => window.NewCookiesHelpers ? window.NewCookiesHelpers.normalizeItemStatus(i) : (i.available === false ? 'unavailable' : 'available');
+            const totalEl = document.getElementById('stat-total');
+            const availEl = document.getElementById('stat-available');
+            const bestEl = document.getElementById('stat-bestsellers');
+            const unavailSoonEl = document.getElementById('stat-unavailable-soon');
+            if (totalEl) totalEl.textContent = menuItems.length;
+            if (availEl) availEl.textContent = menuItems.filter(i => getStatus(i) === 'available').length;
+            if (bestEl) bestEl.textContent = menuItems.filter(i => i.bestseller).length;
+            if (unavailSoonEl) unavailSoonEl.textContent = menuItems.filter(i => getStatus(i) !== 'available').length;
         }
 
         function renderAdminTable() {
@@ -2520,7 +2811,7 @@
             if (!tbody) return;
 
             const q = (document.getElementById('admin-search').value || '').trim().toLowerCase();
-            const catFilter = document.getElementById('admin-category-filter').value;
+            const catFilter = document.getElementById('admin-category-filter').value || 'all';
 
             const filtered = menuItems.filter(item => {
                 const matchCat = catFilter === 'all' || item.category === catFilter;
@@ -2535,6 +2826,8 @@
 
             tbody.innerHTML = filtered.map(item => {
                 const safeId = escapeHtml(item.id);
+                const status = window.NewCookiesHelpers ? window.NewCookiesHelpers.normalizeItemStatus(item) : (item.available === false ? 'unavailable' : 'available');
+                const statusMeta = window.NewCookiesHelpers ? window.NewCookiesHelpers.getStatusMeta(status) : { selectClass: 'bg-green-100 text-green-800 border-green-300' };
                 return `
                 <tr class="hover:bg-cream/50 transition-colors">
                     <td class="py-2.5 px-3">
@@ -2572,9 +2865,16 @@
                         </button>
                     </td>
                     <td class="py-2.5 px-2 text-center">
-                        <button type="button" data-action="toggle-available" data-id="${safeId}" class="px-2.5 py-1 rounded-xl text-xs font-bold transition-colors ${item.available ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'}">
-                            ${item.available ? 'متاح' : 'مخفي'}
-                        </button>
+                        <select
+                            data-change-action="update-status"
+                            data-id="${safeId}"
+                            aria-label="حالة ${escapeHtml(item.name)}"
+                            class="px-2.5 py-1.5 rounded-xl text-xs font-bold border focus:outline-none focus:border-brandPurple transition-colors ${statusMeta.selectClass}"
+                        >
+                            <option value="available" ${status === 'available' ? 'selected' : ''}>متاح</option>
+                            <option value="unavailable" ${status === 'unavailable' ? 'selected' : ''}>غير متاح الآن</option>
+                            <option value="soon" ${status === 'soon' ? 'selected' : ''}>قريباً</option>
+                        </select>
                     </td>
                     <td class="py-2.5 px-3 text-center">
                         <div class="flex items-center justify-center gap-1.5">
@@ -2614,12 +2914,24 @@
             refreshAllViews();
         }
 
+        function updateItemStatus(itemId, newStatus) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+            const valid = window.NewCookiesHelpers ? window.NewCookiesHelpers.VALID_STATUSES : ['available', 'unavailable', 'soon'];
+            const status = valid.includes(newStatus) ? newStatus : 'available';
+            item.status = status;
+            item.available = status === 'available';
+            persistStoreData(item);
+            refreshAllViews();
+            const label = window.NewCookiesHelpers ? window.NewCookiesHelpers.getStatusMeta(status).label : status;
+            showToast(`تم تغيير حالة "${item.name}" إلى: ${label}`);
+        }
+
         function toggleItemAvailable(itemId) {
             const item = menuItems.find(i => i.id === itemId);
             if (!item) return;
-            item.available = !item.available;
-            persistStoreData(item);
-            refreshAllViews();
+            const current = window.NewCookiesHelpers ? window.NewCookiesHelpers.normalizeItemStatus(item) : (item.available ? 'available' : 'unavailable');
+            updateItemStatus(itemId, current === 'available' ? 'unavailable' : 'available');
         }
 
         function deleteItem(itemId) {
@@ -2633,8 +2945,145 @@
             });
         }
 
+        function handleNewCategoryFileUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, (dataUrl) => {
+                pendingNewCategoryImageData = dataUrl;
+                const lbl = document.getElementById('new-cat-upload-label');
+                if (lbl) lbl.textContent = file.name;
+                const urlEl = document.getElementById('new-cat-image-url');
+                if (urlEl) urlEl.value = '';
+                showToast('تم ضغط وتجهيز صورة القسم بنجاح');
+            });
+        }
+
+        function handleAddNewCategory(e) {
+            e.preventDefault();
+            const name = (document.getElementById('new-cat-name')?.value || '').trim();
+            const subtitle = (document.getElementById('new-cat-subtitle')?.value || '').trim();
+            const urlInput = (document.getElementById('new-cat-image-url')?.value || '').trim();
+
+            if (urlInput && !isSafeImageUrl(urlInput)) {
+                showToast('رابط الصورة غير آمن؛ استخدم رابط https:// صحيح.', 'error');
+                return;
+            }
+
+            const image = (pendingNewCategoryImageData && isSafeImageUrl(pendingNewCategoryImageData) ? pendingNewCategoryImageData : '')
+                || urlInput
+                || '/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg';
+
+            const res = window.NewCookiesHelpers.createCategoryEntry(
+                categories,
+                { name, subtitle, image },
+                '/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg'
+            );
+            if (!res.ok) {
+                showToast(res.error || 'تعذر إضافة القسم', 'error');
+                return;
+            }
+
+            categories = res.categories;
+            rebuildCategoryMap();
+            persistStoreData();
+            e.target.reset();
+            pendingNewCategoryImageData = '';
+            const lbl = document.getElementById('new-cat-upload-label');
+            if (lbl) lbl.textContent = 'اختر صورة...';
+            refreshAllViews();
+            showToast(`تمت إضافة قسم "${res.category.name}" بنجاح!`);
+        }
+
+        function renderAdminCategoriesList() {
+            const listEl = document.getElementById('admin-categories-list');
+            const countEl = document.getElementById('admin-categories-count');
+            if (!listEl) return;
+
+            if (countEl) {
+                countEl.textContent = `${categories.length} أقسام`;
+            }
+
+            listEl.innerHTML = categories.map((cat, idx) => {
+                const safeId = escapeHtml(cat.id);
+                const itemCount = menuItems.filter(i => i.category === cat.id).length;
+                const isFirst = idx === 0;
+                const isLast = idx === categories.length - 1;
+                const canDelete = categories.length > 1;
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream/65 border border-brandGold/30 hover:border-brandGold transition-colors">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 h-7 rounded-xl bg-brandPurple/10 text-brandPurple font-num font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <div class="w-12 h-12 rounded-xl overflow-hidden bg-creamDark border border-brandGold/30 shrink-0">
+                                <img src="${escapeHtml(cat.image)}" alt="${escapeHtml(cat.name)}" loading="lazy" decoding="async" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-bold text-brandPurple text-sm truncate">${escapeHtml(cat.name)}</div>
+                                <div class="text-[11px] text-plumText/70 truncate">${escapeHtml(cat.subtitle || '')} • <span class="font-bold text-brandGold-dark">${itemCount} صنف</span></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-action="move-cat-up" data-idx="${idx}" ${isFirst ? 'disabled' : ''} title="تحريك لأعلى" aria-label="تحريك قسم ${escapeHtml(cat.name)} لأعلى" class="w-8 h-8 rounded-xl border border-brandGold/35 flex items-center justify-center transition-colors ${isFirst ? 'bg-cream text-plumText/30 cursor-not-allowed' : 'bg-white hover:bg-brandPurple text-brandPurple hover:text-white'}">
+                                <i class="fa-solid fa-arrow-up text-xs"></i>
+                            </button>
+                            <button type="button" data-action="move-cat-down" data-idx="${idx}" ${isLast ? 'disabled' : ''} title="تحريك لأسفل" aria-label="تحريك قسم ${escapeHtml(cat.name)} لأسفل" class="w-8 h-8 rounded-xl border border-brandGold/35 flex items-center justify-center transition-colors ${isLast ? 'bg-cream text-plumText/30 cursor-not-allowed' : 'bg-white hover:bg-brandPurple text-brandPurple hover:text-white'}">
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </button>
+                            <button type="button" data-action="delete-category" data-cat-id="${safeId}" ${!canDelete ? 'disabled' : ''} title="حذف القسم" aria-label="حذف قسم ${escapeHtml(cat.name)}" class="w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${!canDelete ? 'bg-cream text-plumText/30 cursor-not-allowed' : 'bg-red-50 hover:bg-red-600 text-red-600 hover:text-white'}">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function moveCategory(index, direction) {
+            const next = window.NewCookiesHelpers.reorderCategories(categories, index, direction);
+            if (next[index] && categories[index] && next[index].id === categories[index].id) return;
+            categories = next;
+            rebuildCategoryMap();
+            persistStoreData();
+            refreshAllViews();
+            showToast('تم تحديث ترتيب الأقسام بنجاح');
+        }
+
+        function deleteCategory(catId) {
+            const cat = categories.find(c => c.id === catId);
+            if (!cat) return;
+            if (categories.length <= 1) {
+                showToast('لا يمكن حذف آخر قسم متبقٍ في المنيو', 'error');
+                return;
+            }
+            const affectedCount = menuItems.filter(i => i.category === catId).length;
+            const msg = affectedCount > 0
+                ? `هل تريد حذف قسم "${cat.name}" نهائياً؟ سيتم أيضاً حذف (${affectedCount}) صنف تابع لهذا القسم.`
+                : `هل تريد حذف قسم "${cat.name}" نهائياً من المنيو؟`;
+
+            openConfirmModal('حذف قسم', msg, () => {
+                const res = window.NewCookiesHelpers.deleteCategoryEntry(categories, catId);
+                if (!res.ok) {
+                    showToast(res.error || 'تعذر حذف القسم', 'error');
+                    return;
+                }
+                categories = res.categories;
+                rebuildCategoryMap();
+                menuItems = menuItems.filter(i => i.category !== catId);
+                if (activeCategory === catId) {
+                    activeCategory = 'all';
+                }
+                persistStoreData();
+                refreshAllViews();
+                showToast(`تم حذف قسم "${cat.name}" بنجاح`, 'info');
+            });
+        }
+
         function exportBackupJson() {
-            const data = JSON.stringify({ menuItems: serializeCompactMenu(menuItems), exportedAt: new Date().toISOString() }, null, 2);
+            const data = JSON.stringify({
+                categories: serializeCompactCategories(categories),
+                menuItems: serializeCompactMenu(menuItems),
+                storeSettings: { ...storeSettings },
+                exportedAt: new Date().toISOString()
+            }, null, 2);
             const blob = new Blob([data], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -2653,10 +3102,19 @@
                 try {
                     const parsed = JSON.parse(ev.target.result);
                     if (!Array.isArray(parsed.menuItems)) throw new Error('Invalid format');
+                    if (Array.isArray(parsed.categories) && parsed.categories.length) {
+                        categories = hydrateCategories(parsed.categories);
+                        rebuildCategoryMap();
+                    }
                     menuItems = hydrateMenuItems(parsed.menuItems);
+                    if (parsed.storeSettings && typeof parsed.storeSettings === 'object') {
+                        applyStoreSettingsPatch(parsed.storeSettings);
+                        persistAnnouncementSettings();
+                        applySettingsToUI();
+                    }
                     persistStoreData();
                     refreshAllViews();
-                    showToast('تم استيراد المنيو بنجاح!');
+                    showToast('تم استيراد المنيو والأقسام بنجاح!');
                 } catch (err) {
                     showToast('ملف النسخة الاحتياطية غير صالح', 'error');
                 }
@@ -2666,11 +3124,19 @@
         }
 
         function confirmResetDefaults() {
-            openConfirmModal('استعادة الإعدادات الافتراضية', 'سيتم استعادة جميع الأسعار الـ 119 الافتراضية وحذف التعديلات المخصصة. هل تريد المتابعة؟', () => {
+            openConfirmModal('استعادة الإعدادات الافتراضية', 'سيتم استعادة جميع الأسعار الـ 119 والأقسام والإعدادات الافتراضية وحذف التعديلات المخصصة. هل تريد المتابعة؟', () => {
+                categories = DEFAULT_CATEGORIES.map(c => ({ ...c }));
+                rebuildCategoryMap();
+                activeCategory = 'all';
                 menuItems = buildDefaultMenu();
+                storeSettings.heroDescription = DEFAULT_HERO_DESCRIPTION;
+                storeSettings.openHour = 9;
+                storeSettings.closeHour = 24;
                 persistStoreData();
+                persistAnnouncementSettings();
+                applySettingsToUI();
                 refreshAllViews();
-                showToast('تمت استعادة البيانات الافتراضية بنجاح');
+                showToast('تمت استعادة البيانات والأقسام الافتراضية بنجاح');
             });
         }
 
@@ -2769,6 +3235,9 @@
             const name = document.getElementById('new-item-name').value.trim();
             const category = document.getElementById('new-item-category').value;
             const price = Math.round(Number(document.getElementById('new-item-price').value));
+            const rawStatus = document.getElementById('new-item-status')?.value || 'available';
+            const validStatuses = window.NewCookiesHelpers ? window.NewCookiesHelpers.VALID_STATUSES : ['available', 'unavailable', 'soon'];
+            const status = validStatuses.includes(rawStatus) ? rawStatus : 'available';
             const isByWeight = document.getElementById('new-item-byweight').checked;
             const bestseller = document.getElementById('new-item-bestseller').checked;
             const urlInput = document.getElementById('new-item-image-url').value.trim();
@@ -2790,7 +3259,8 @@
                 price,
                 isByWeight,
                 bestseller,
-                available: true,
+                status,
+                available: status === 'available',
                 image
             });
 
@@ -2890,9 +3360,23 @@
             if (btn) btn.classList.remove('hidden');
         });
 
+        function openIosInstallModal() {
+            const modal = document.getElementById('ios-install-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeIosInstallModal() {
+            const modal = document.getElementById('ios-install-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
         function triggerPwaInstall() {
             if (!deferredPwaPrompt) {
-                showToast('يمكنك تثبيت المنيو من قائمة المتصفح (إضافة إلى الشاشة الرئيسية)', 'info');
+                openIosInstallModal();
                 return;
             }
             deferredPwaPrompt.prompt();
@@ -2903,6 +3387,89 @@
             });
         }
 
+        function initPwaAndServiceWorker() {
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isIos && !isStandalone) {
+                const btn = document.getElementById('pwa-install-btn');
+                if (btn) btn.classList.remove('hidden');
+            }
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            }
+        }
+
+        function dismissSplashScreen() {
+            const splash = document.getElementById('app-splash');
+            if (!splash) return;
+            const params = new URLSearchParams(location.search);
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (params.get('autostart') === '1' || reduceMotion) {
+                splash.classList.add('hidden');
+                return;
+            }
+            setTimeout(() => {
+                splash.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => splash.classList.add('hidden'), 480);
+            }, 420);
+        }
+
+        function populateHourSelects() {
+            const openSel = document.getElementById('admin-open-hour');
+            const closeSel = document.getElementById('admin-close-hour');
+            if (!openSel || !closeSel || !window.NewCookiesHelpers) return;
+            let openOpts = '';
+            for (let h = 0; h <= 23; h++) {
+                openOpts += `<option value="${h}">${escapeHtml(window.NewCookiesHelpers.formatHourLongAr(h))}</option>`;
+            }
+            let closeOpts = '';
+            for (let h = 1; h <= 24; h++) {
+                closeOpts += `<option value="${h}">${escapeHtml(window.NewCookiesHelpers.formatHourLongAr(h))}</option>`;
+            }
+            openSel.innerHTML = openOpts;
+            closeSel.innerHTML = closeOpts;
+        }
+
+        function previewAdminStoreHours() {
+            const openSel = document.getElementById('admin-open-hour');
+            const closeSel = document.getElementById('admin-close-hour');
+            const previewEl = document.getElementById('admin-hours-preview');
+            if (!openSel || !closeSel || !previewEl || !window.NewCookiesHelpers) return;
+            const labels = window.NewCookiesHelpers.getStoreHoursLabels(Number(openSel.value), Number(closeSel.value));
+            previewEl.textContent = labels.longRange;
+        }
+
+        function saveAdminStoreHours() {
+            const openSel = document.getElementById('admin-open-hour');
+            const closeSel = document.getElementById('admin-close-hour');
+            if (!openSel || !closeSel || !window.NewCookiesHelpers) return;
+            storeSettings.openHour = window.NewCookiesHelpers.clampHour(Number(openSel.value), 9, false);
+            storeSettings.closeHour = window.NewCookiesHelpers.clampHour(Number(closeSel.value), 24, true);
+            persistAnnouncementSettings();
+            applySettingsToUI();
+            showToast('تم حفظ مواعيد عمل المحل بنجاح');
+        }
+
+        function saveAdminHeroDescription() {
+            const inp = document.getElementById('admin-hero-description-input');
+            const val = (inp && inp.value || '').trim();
+            if (!val) {
+                showToast('يرجى كتابة نص تعريفي غير فارغ', 'error');
+                return;
+            }
+            storeSettings.heroDescription = val;
+            persistAnnouncementSettings();
+            applySettingsToUI();
+            showToast('تم تحديث النص التعريفي بنجاح');
+        }
+
+        function resetAdminHeroDescription() {
+            storeSettings.heroDescription = DEFAULT_HERO_DESCRIPTION;
+            persistAnnouncementSettings();
+            applySettingsToUI();
+            showToast('تمت استعادة النص التعريفي الافتراضي', 'info');
+        }
+
         function loadExtrasState() {
             try {
                 const f = JSON.parse(localStorage.getItem(STORAGE_KEY_FAVS) || '[]');
@@ -2911,29 +3478,37 @@
             try {
                 const s = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS) || 'null');
                 if (s && typeof s === 'object') {
-                    if (typeof s.announcementText === 'string') storeSettings.announcementText = s.announcementText;
-                    if (typeof s.announcementHidden === 'boolean') storeSettings.announcementHidden = s.announcementHidden;
+                    applyStoreSettingsPatch(s);
                 }
             } catch (e) {}
 
             applySettingsToUI();
-            updateStoreStatusBadge();
             updateFavBadge();
             updateQrMenuCard();
         }
 
         function persistAnnouncementSettings() {
+            const snapshot = {
+                announcementText: storeSettings.announcementText,
+                announcementHidden: storeSettings.announcementHidden,
+                heroDescription: storeSettings.heroDescription,
+                openHour: storeSettings.openHour,
+                closeHour: storeSettings.closeHour
+            };
             try {
                 const prev = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS) || '{}');
-                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({ ...prev, ...storeSettings }));
+                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({ ...prev, ...snapshot }));
             } catch (e) {
                 console.warn('Settings save error:', e);
             }
-            if (isFirebaseConnected && fbDb && fbDbMod) {
-                fbDbMod.update(fbRef('newCookiesData/storeSettings'), {
-                    announcementText: storeSettings.announcementText,
-                    announcementHidden: storeSettings.announcementHidden
-                }).catch(err => console.warn('Firebase settings sync error:', err));
+            try {
+                const existingRaw = localStorage.getItem(STORAGE_KEY_DATA);
+                const existing = existingRaw ? JSON.parse(existingRaw) : {};
+                localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify({ ...existing, storeSettings: snapshot }));
+            } catch (e) {}
+            if (isFirebaseConnected && fbDb && fbDbMod && currentAdminUser) {
+                fbDbMod.update(fbRef('newCookiesData/storeSettings'), snapshot)
+                    .catch(err => console.warn('Firebase settings sync error:', err));
             }
         }
 
@@ -2944,19 +3519,44 @@
             if (txt) txt.textContent = storeSettings.announcementText;
             if (inp) inp.value = storeSettings.announcementText;
             if (bar) bar.classList.toggle('hidden', Boolean(storeSettings.announcementHidden));
+
+            const heroDesc = document.getElementById('hero-description-text');
+            const heroInp = document.getElementById('admin-hero-description-input');
+            if (heroDesc) heroDesc.textContent = storeSettings.heroDescription || DEFAULT_HERO_DESCRIPTION;
+            if (heroInp) heroInp.value = storeSettings.heroDescription || DEFAULT_HERO_DESCRIPTION;
+
+            const openSel = document.getElementById('admin-open-hour');
+            const closeSel = document.getElementById('admin-close-hour');
+            if (openSel) openSel.value = String(storeSettings.openHour);
+            if (closeSel) closeSel.value = String(storeSettings.closeHour);
+            previewAdminStoreHours();
+
+            if (window.NewCookiesHelpers) {
+                const labels = window.NewCookiesHelpers.getStoreHoursLabels(storeSettings.openHour, storeSettings.closeHour);
+                document.querySelectorAll('[data-branch-hours]').forEach(el => {
+                    el.textContent = labels.longRange;
+                });
+            }
+            updateStoreStatusBadge();
         }
 
         function updateStoreStatusBadge() {
             const el = document.getElementById('live-store-status');
             if (!el) return;
             const hr = new Date().getHours();
-            const isOpen = hr >= 9 && hr < 24;
+            const isOpen = window.NewCookiesHelpers
+                ? window.NewCookiesHelpers.isStoreOpenAt(hr, storeSettings.openHour, storeSettings.closeHour)
+                : (hr >= 9 && hr < 24);
+            const labels = window.NewCookiesHelpers
+                ? window.NewCookiesHelpers.getStoreHoursLabels(storeSettings.openHour, storeSettings.closeHour)
+                : { shortRange: '9 ص – 12 م', openLabel: '9 ص' };
+
             if (isOpen) {
                 el.className = 'inline-flex items-center gap-1.5 bg-green-100 text-green-800 px-3 py-1.5 rounded-full text-xs font-bold border border-green-300';
-                el.innerHTML = '<span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span><span>مفتوح الآن • 9 ص – 12 م</span>';
+                el.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span><span>مفتوح الآن • ${escapeHtml(labels.shortRange)}</span>`;
             } else {
                 el.className = 'inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full text-xs font-bold border border-amber-300';
-                el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-600"></span><span>نرحب بكم يومياً • يفتح 9 ص</span>';
+                el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-600"></span><span>مغلق الآن • يفتح ${escapeHtml(labels.openLabel)} (${escapeHtml(labels.shortRange)})</span>`;
             }
         }
 
@@ -3130,6 +3730,15 @@
                     case 'delete-item':
                         deleteItem(el.dataset.id);
                         break;
+                    case 'move-cat-up':
+                        moveCategory(Number(el.dataset.idx), -1);
+                        break;
+                    case 'move-cat-down':
+                        moveCategory(Number(el.dataset.idx), 1);
+                        break;
+                    case 'delete-category':
+                        deleteCategory(el.dataset.catId);
+                        break;
                     case 'open-admin':
                         openAdminModal();
                         break;
@@ -3146,12 +3755,15 @@
                 if (!el) return;
                 if (el.dataset.changeAction === 'update-price') {
                     updateItemPrice(el.dataset.id, el.value);
+                } else if (el.dataset.changeAction === 'update-status') {
+                    updateItemStatus(el.dataset.id, el.value);
                 }
             });
 
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape') return;
                 const closers = [
+                    ['ios-install-modal', closeIosInstallModal],
                     ['confirm-modal', closeConfirmModal],
                     ['image-editor-modal', closeImageEditor],
                     ['lightbox-modal', closeLightbox],
@@ -3170,10 +3782,13 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             hydrateStaticShowcasePhotos();
+            populateHourSelects();
             setupDelegatedEventHandlers();
             initFirebaseAndLoadData();
             loadExtrasState();
             refreshAllViews();
+            initPwaAndServiceWorker();
+            dismissSplashScreen();
         });
     </script>
 </body>
