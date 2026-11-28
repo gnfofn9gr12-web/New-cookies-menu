@@ -3,13 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { renderIndexHtml } from './build.mjs';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const LOGO_PUBLIC_PATH = '/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg';
-
 const BLOCKED_PATH_RE =
-  /^\/(server\.js|server\.test\.mjs|package(-lock)?\.json|metadata\.json|node_modules(\/|$))/i;
+  /^\/(server\.js|server\.test\.mjs|build\.mjs|vercel\.json|package(-lock)?\.json|metadata\.json|node_modules(\/|$)|dist(\/|$))/i;
 
 function resolveOrigin(req) {
   const envUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
@@ -27,13 +27,8 @@ function sendRenderedIndex(req, res, indexPath) {
     return res.status(404).send('index.html not found');
   }
   const origin = resolveOrigin(req);
-  const ogImageUrl = `${origin}${LOGO_PUBLIC_PATH}`;
-  const ogPageUrl = `${origin}${req.originalUrl || '/'}`;
-
-  let html = fs.readFileSync(indexPath, 'utf8');
-  html = html
-    .replaceAll('__OG_IMAGE_URL__', ogImageUrl)
-    .replaceAll('__OG_PAGE_URL__', ogPageUrl);
+  const rawHtml = fs.readFileSync(indexPath, 'utf8');
+  const html = renderIndexHtml(rawHtml, origin, req.originalUrl || '/');
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   return res.send(html);

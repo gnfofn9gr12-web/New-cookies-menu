@@ -166,3 +166,63 @@ test('NewCookiesHelpers category reorder, add, and delete operations', () => {
   const cantDeleteLast = helpers.deleteCategoryEntry([initial[0]], initial[0].id);
   assert.equal(cantDeleteLast.ok, false);
 });
+
+test('Static build produces Vercel-ready dist/ with index.html, public assets, and absolute OG URLs', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { buildStaticSite, resolveBuildOrigin } = await import('./build.mjs');
+
+  assert.equal(
+    resolveBuildOrigin({ VERCEL_PROJECT_PRODUCTION_URL: 'new-cookies.vercel.app' }),
+    'https://new-cookies.vercel.app'
+  );
+  assert.equal(
+    resolveBuildOrigin({ VERCEL_URL: 'new-cookies-preview.vercel.app' }),
+    'https://new-cookies-preview.vercel.app'
+  );
+  assert.equal(resolveBuildOrigin({}), '');
+
+  const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'new-cookies-dist-'));
+  try {
+    buildStaticSite({
+      outDir: tmpOut,
+      env: { VERCEL_PROJECT_PRODUCTION_URL: 'new-cookies.vercel.app' },
+    });
+
+    assert.ok(fs.existsSync(path.join(tmpOut, 'index.html')), 'dist/index.html must exist');
+    assert.ok(fs.existsSync(path.join(tmpOut, 'manifest.json')), 'dist/manifest.json must exist');
+    assert.ok(fs.existsSync(path.join(tmpOut, 'sw.js')), 'dist/sw.js must exist');
+    assert.ok(fs.existsSync(path.join(tmpOut, 'js', 'store-helpers.js')), 'dist/js/store-helpers.js must exist');
+    assert.ok(
+      fs.existsSync(path.join(tmpOut, 'assets', 'aistudio', 'IMG_20261128_233421_009_99c3f413.jpg')),
+      'dist logo asset must exist'
+    );
+
+    const builtHtml = fs.readFileSync(path.join(tmpOut, 'index.html'), 'utf8');
+    assert.ok(
+      builtHtml.includes(`property="og:image" content="https://new-cookies.vercel.app${LOGO_PATH}"`),
+      'Built HTML should include absolute Vercel og:image URL'
+    );
+    assert.ok(
+      builtHtml.includes(`name="twitter:image" content="https://new-cookies.vercel.app${LOGO_PATH}"`),
+      'Built HTML should include absolute Vercel twitter:image URL'
+    );
+    assert.ok(
+      builtHtml.includes('property="og:url" content="https://new-cookies.vercel.app/"'),
+      'Built HTML should include absolute Vercel og:url'
+    );
+
+    const vercelConfig = JSON.parse(fs.readFileSync(path.resolve('vercel.json'), 'utf8'));
+    assert.equal(vercelConfig.buildCommand, 'npm run build');
+    assert.equal(vercelConfig.outputDirectory, 'dist');
+    assert.ok(
+      Array.isArray(vercelConfig.rewrites) &&
+        vercelConfig.rewrites.some((r) => r.source === '/(.*)' && r.destination === '/index.html'),
+      'vercel.json must rewrite SPA routes to /index.html'
+    );
+  } finally {
+    fs.rmSync(tmpOut, { recursive: true, force: true });
+  }
+});
+
