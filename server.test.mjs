@@ -339,3 +339,14 @@ test('Red heart emoji helpers normalize bare hearts and segment them cleanly for
   assert.deepEqual(helpers.splitHeartEmojiSegments(''), []);
 });
 
+test('Custom cake configurator (صمّم تورتة مناسبتك) is completely removed from index.html', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync('index.html', 'utf8');
+  assert.ok(!html.includes('صمّم تورتة مناسبتك'), 'Hero/mobile button text should be removed');
+  assert.ok(!html.includes('تصميم التورت'), 'Nav/footer cake designer links should be removed');
+  assert.ok(!html.includes('id="cakes-banner"'), 'Cakes configurator showcase banner should be removed');
+  assert.ok(!html.includes('id="cake-modal"'), 'Cake configurator modal should be removed');
+  assert.ok(!html.includes('openCakeConfigurator'), 'No dangling openCakeConfigurator references should remain');
+});
+
+

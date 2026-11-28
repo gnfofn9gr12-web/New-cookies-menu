@@ -192,10 +192,6 @@
                     <a href="#hero" class="hover:text-brandGold transition-colors">الرئيسية</a>
                     <a href="#categories" class="hover:text-brandGold transition-colors">الأقسام</a>
                     <a href="#menu" class="hover:text-brandGold transition-colors">المنيو والأسعار</a>
-                    <a href="#cakes-banner" class="hover:text-brandGold transition-colors flex items-center gap-1.5">
-                        <i class="fa-solid fa-cake-candles text-brandGold text-xs"></i>
-                        <span>تصميم التورت</span>
-                    </a>
                     <a href="#branches" class="hover:text-brandGold transition-colors">فروعنا</a>
                 </nav>
 
@@ -236,7 +232,6 @@
             <a href="#hero" onclick="toggleMobileNav()" class="block py-2.5 px-4 rounded-xl hover:bg-white/10 font-bold text-sm">الرئيسية</a>
             <a href="#categories" onclick="toggleMobileNav()" class="block py-2.5 px-4 rounded-xl hover:bg-white/10 font-bold text-sm">أقسامنا الرئيسية</a>
             <a href="#menu" onclick="toggleMobileNav()" class="block py-2.5 px-4 rounded-xl hover:bg-white/10 font-bold text-sm">المنيو والأسعار</a>
-            <button type="button" onclick="toggleMobileNav(); openCakeConfigurator();" class="w-full text-right py-2.5 px-4 rounded-xl hover:bg-white/10 font-bold text-sm text-brandGold-light">صمّم تورتة مناسبتك</button>
             <a href="#branches" onclick="toggleMobileNav()" class="block py-2.5 px-4 rounded-xl hover:bg-white/10 font-bold text-sm">فروعنا</a>
         </div>
     </header>
@@ -264,18 +259,14 @@
                 </h1>
 
                 <p id="hero-description-text" class="text-plumText/80 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-                    تصفح المنيو الكامل بالأسعار المحدثة لمخبوزات وحلويات New Cookies منذ 2017 — استعرض أسعار الربع والنص والكيلو، وصمّم تورتة مناسبتك لمعرفة المقاس والسعر المناسب.
+                    تصفح المنيو الكامل بالأسعار المحدثة لمخبوزات وحلويات New Cookies منذ 2017 — استعرض أسعار الربع والنص والكيلو وتشكيلة التورت والنواعم الطازجة.
                 </p>
 
                 <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-3.5 pt-1">
-                    <a href="#menu" class="bg-brandPurple hover:bg-brandPurple-dark text-white font-bold px-7 py-3.5 rounded-2xl shadow-warm flex items-center gap-2.5 transition-all hover:-translate-y-0.5 text-sm sm:text-base">
+                    <a href="#menu" class="bg-brandPurple hover:bg-brandPurple-dark text-white font-bold px-8 py-3.5 rounded-2xl shadow-warm flex items-center gap-2.5 transition-all hover:-translate-y-0.5 text-sm sm:text-base">
                         <i class="fa-solid fa-book-open text-brandGold"></i>
                         <span>تصفح المنيو</span>
                     </a>
-                    <button type="button" onclick="openCakeConfigurator()" class="bg-brandGold hover:bg-brandGold-dark text-brandPurple-dark font-bold px-7 py-3.5 rounded-2xl shadow-gold flex items-center gap-2.5 transition-all hover:-translate-y-0.5 text-sm sm:text-base">
-                        <i class="fa-solid fa-cake-candles"></i>
-                        <span>صمّم تورتة مناسبتك</span>
-                    </button>
                 </div>
 
                 <!-- Quick Trust Stats -->
@@ -369,44 +360,7 @@
         </div>
     </section>
 
-    <!-- ==================== 5. CUSTOM CAKES SHOWCASE BANNER ==================== -->
-    <section id="cakes-banner" class="py-12 sm:py-20 bg-brandPurple text-white relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="relative rounded-3xl border-2 border-brandGold/50 bg-brandPurple-dark/70 ornament-frame p-6 sm:p-10 lg:p-12 overflow-hidden shadow-2xl">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 text-center lg:text-right space-y-4">
-                        <span class="inline-flex items-center gap-2 bg-brandGold/20 text-brandGold-light px-4 py-1.5 rounded-full text-xs font-bold border border-brandGold/40">
-                            <i class="fa-solid fa-wand-magic-sparkles text-brandGold"></i>
-                            <span>أداة تصميم التورت التفاعلية</span>
-                        </span>
-                        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-snug">
-                            تورت <span class="text-brandGold">المناسبات الخاصة</span>
-                        </h2>
-                        <p class="text-cream/85 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
-                            جرّب اختيار الشكل والمقاس من <span class="font-num font-bold text-brandGold">20</span> سم حتى <span class="font-num font-bold text-brandGold">60×40</span>، حدد النكهة وشاهد معاينة العبارة على التورتة مع السعر الفوري!
-                        </p>
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                            <button type="button" onclick="openCakeConfigurator()" class="bg-brandGold hover:bg-brandGold-dark text-brandPurple-dark font-bold px-7 py-3.5 rounded-2xl shadow-gold transition-all hover:-translate-y-0.5 text-sm sm:text-base flex items-center gap-2">
-                                <i class="fa-solid fa-cake-candles"></i>
-                                <span>صمّم تورتة مناسبتك الآن</span>
-                            </button>
-                            <button type="button" onclick="selectCategoryAndScroll('cakes')" class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3.5 rounded-2xl border border-brandGold/40 transition-all text-sm sm:text-base flex items-center gap-2">
-                                <i class="fa-solid fa-list-ul text-brandGold"></i>
-                                <span>قائمة أسعار التورت</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5">
-                        <div class="rounded-3xl overflow-hidden border-2 border-brandGold/50 shadow-2xl aspect-[4/3] bg-brandPurple">
-                            <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" data-hydrate-photo="تورتة مدورة كبيرة" alt="تورتة مناسبات فاخرة - New Cookies" decoding="async" onerror="handleImgError(this)" class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 6. BRANCHES SECTION ==================== -->
+    <!-- ==================== 5. BRANCHES SECTION ==================== -->
     <section id="branches" class="py-12 sm:py-16 bg-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
@@ -487,7 +441,6 @@
                         <a href="#hero" class="hover:text-brandGold transition-colors">الرئيسية</a>
                         <a href="#categories" class="hover:text-brandGold transition-colors">الأقسام</a>
                         <a href="#menu" class="hover:text-brandGold transition-colors">المنيو</a>
-                        <a href="#cakes-banner" class="hover:text-brandGold transition-colors">تصميم التورت</a>
                         <a href="#branches" class="hover:text-brandGold transition-colors">فروعنا</a>
                     </div>
                 </div>
@@ -515,7 +468,7 @@
 
     <!-- ==================== FIXED MOBILE BOTTOM NAVIGATION BAR ==================== -->
     <nav aria-label="التنقل السريع" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/[0.98] border-t border-brandGold/40 shadow-[0_-6px_20px_rgba(75,30,74,0.12)] px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))]">
-        <div class="grid grid-cols-5 gap-1 text-center">
+        <div class="grid grid-cols-4 gap-1 text-center">
             <a href="#hero" class="flex flex-col items-center justify-center py-1 rounded-xl text-brandPurple hover:bg-cream transition-colors">
                 <i class="fa-solid fa-house text-base"></i>
                 <span class="text-[11px] font-bold mt-0.5">الرئيسية</span>
@@ -528,135 +481,12 @@
                 <i class="fa-solid fa-book-open text-base"></i>
                 <span class="text-[11px] font-bold mt-0.5">المنيو</span>
             </a>
-            <button type="button" onclick="openCakeConfigurator()" class="flex flex-col items-center justify-center py-1 rounded-xl text-brandGold-dark hover:bg-cream transition-colors">
-                <i class="fa-solid fa-cake-candles text-base"></i>
-                <span class="text-[11px] font-bold mt-0.5">التورت</span>
-            </button>
             <a href="#branches" class="flex flex-col items-center justify-center py-1 rounded-xl text-brandPurple hover:bg-cream transition-colors">
                 <i class="fa-solid fa-location-dot text-base"></i>
                 <span class="text-[11px] font-bold mt-0.5">فروعنا</span>
             </a>
         </div>
     </nav>
-
-    <!-- ==================== INTERACTIVE CAKE CONFIGURATOR MODAL (صمّم تورتة مناسبتك) ==================== -->
-    <div id="cake-modal" role="dialog" aria-modal="true" aria-label="صمّم تورتة مناسبتك" onclick="if(event.target === this) closeCakeConfigurator()" class="fixed inset-0 z-50 hidden items-center justify-center bg-brandPurple-dark/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
-        <div class="bg-cream rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-hidden shadow-2xl border-2 border-brandGold/50 flex flex-col animate-fade-up">
-            <div class="bg-brandPurple text-white px-5 py-4 flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-brandGold text-brandPurple-dark flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-cake-candles"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-xl sm:text-2xl font-bold">صمّم تورتة مناسبتك</h3>
-                        <p class="text-xs text-brandGold-light">اختر الشكل والمقاس والنكهة لمعاينة التصميم والسعر</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeCakeConfigurator()" aria-label="إغلاق نافذة التورتة" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-brandGold hover:text-brandPurple-dark flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="flex-1 overflow-y-auto p-4 sm:p-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <!-- Configuration Controls -->
-                    <div class="lg:col-span-7 space-y-5">
-                        <!-- Step 1: Shape -->
-                        <div>
-                            <label class="block text-sm font-bold text-brandPurple mb-2">1. اختر شكل التورتة</label>
-                            <div id="cake-shape-options" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-                        </div>
-
-                        <!-- Step 2: Size -->
-                        <div>
-                            <label class="block text-sm font-bold text-brandPurple mb-2">2. اختر المقاس</label>
-                            <div id="cake-size-options" class="grid grid-cols-2 gap-2"></div>
-                        </div>
-
-                        <!-- Step 3: Flavor -->
-                        <div>
-                            <label class="block text-sm font-bold text-brandPurple mb-2">3. اختر النكهة المفضلة</label>
-                            <div id="cake-flavor-options" class="flex flex-wrap gap-2"></div>
-                        </div>
-
-                        <!-- Visual Cake Size Guide -->
-                        <div class="bg-white rounded-2xl p-3.5 border border-brandGold/30 space-y-2">
-                            <span class="text-xs font-bold text-brandPurple block"><i class="fa-solid fa-ruler-combined text-brandGold-dark me-1"></i>دليل مقاسات التورت (عدد الأفراد التقريبي)</span>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
-                                <div class="bg-cream rounded-xl p-2 border border-brandGold/25">
-                                    <i class="fa-regular fa-circle text-brandPurple text-sm block mb-0.5"></i>
-                                    <div class="font-bold text-brandPurple">20 – 22 سم</div>
-                                    <div class="text-plumText/70">6 – 10 أفراد</div>
-                                </div>
-                                <div class="bg-cream rounded-xl p-2 border border-brandGold/25">
-                                    <i class="fa-solid fa-circle-dot text-brandPurple text-sm block mb-0.5"></i>
-                                    <div class="font-bold text-brandPurple">وسط / كبيرة</div>
-                                    <div class="text-plumText/70">10 – 16 فرداً</div>
-                                </div>
-                                <div class="bg-cream rounded-xl p-2 border border-brandGold/25">
-                                    <i class="fa-regular fa-square text-brandPurple text-sm block mb-0.5"></i>
-                                    <div class="font-bold text-brandPurple">25×25 – 30×30</div>
-                                    <div class="text-plumText/70">16 – 24 فرداً</div>
-                                </div>
-                                <div class="bg-cream rounded-xl p-2 border border-brandGold/25">
-                                    <i class="fa-solid fa-rectangle-list text-brandPurple text-sm block mb-0.5"></i>
-                                    <div class="font-bold text-brandPurple">40×40 – 60×40</div>
-                                    <div class="text-plumText/70">30 – 50 فرداً</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Step 4: Custom Message Preview -->
-                        <div>
-                            <label class="block text-xs font-bold text-brandPurple mb-1">4. معاينة الكتابة على التورتة</label>
-                            <input
-                                type="text"
-                                id="cake-text-input"
-                                oninput="updateCakePreview()"
-                                maxlength="40"
-                                placeholder="مثلاً: عيد ميلاد سعيد يا أحمد"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brandGold/40 focus:border-brandPurple focus:outline-none text-sm"
-                            >
-                        </div>
-                    </div>
-
-                    <!-- Live Cake Preview Card (Display & Spec Copy Only) -->
-                    <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 border-2 border-brandGold/40 shadow-warm space-y-4">
-                        <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-creamDark">
-                            <img decoding="async" loading="lazy" id="cake-preview-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="معاينة التورتة" onerror="handleImgError(this)" class="w-full h-full object-cover">
-                            <div class="absolute inset-x-3 bottom-3 bg-brandPurple/90 backdrop-blur-sm border border-brandGold/60 rounded-2xl px-3 py-2 text-center shadow-lg">
-                                <span class="text-[10px] text-brandGold-light block">الكتابة على التورتة</span>
-                                <span id="cake-live-message" class="font-heading text-sm sm:text-base font-bold text-white block truncate">عيد ميلاد سعيد</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-2 text-xs sm:text-sm bg-cream/70 p-3.5 rounded-2xl border border-brandGold/25">
-                            <div class="flex justify-between">
-                                <span class="text-plumText/70">التورتة والمقاس:</span>
-                                <span id="cake-summary-size" class="font-bold text-brandPurple"></span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-plumText/70">النكهة:</span>
-                                <span id="cake-summary-flavor" class="font-bold text-brandPurple"></span>
-                            </div>
-                            <div class="pt-2 border-t border-brandGold/25 flex items-center justify-between">
-                                <span class="font-bold text-brandPurple">السعر:</span>
-                                <span class="font-num text-2xl font-bold text-brandGold-dark"><span id="cake-summary-price">0</span> <span class="font-body text-xs">ج.م</span></span>
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="copyConfiguredCakeSpecs()" class="w-full bg-brandPurple hover:bg-brandPurple-dark text-white font-bold py-3 rounded-xl shadow-warm flex items-center justify-center gap-2 text-sm transition-all">
-                            <i class="fa-regular fa-copy text-brandGold"></i>
-                            <span>نسخ مواصفات التورتة</span>
-                        </button>
-                        <p class="text-[11px] text-center text-plumText/70 leading-relaxed">
-                            للحجز والاستفسار يُرجى زيارة أقرب فرع أو الاتصال على <a href="tel:01200051912" class="font-num font-bold text-brandPurple underline" dir="ltr">01200051912</a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- ==================== ADMIN DASHBOARD MODAL (2 TABS + FIREBASE READY) ==================== -->
     <div id="admin-modal" role="dialog" aria-modal="true" aria-label="لوحة تحكم المدير" onclick="if(event.target === this) closeAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-brandPurple-dark/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
@@ -1582,7 +1412,7 @@
         let favorites = [];
         let deferredPwaPrompt = null;
 
-        const DEFAULT_HERO_DESCRIPTION = 'تصفح المنيو الكامل بالأسعار المحدثة لمخبوزات وحلويات New Cookies منذ 2017 — استعرض أسعار الربع والنص والكيلو، وصمّم تورتة مناسبتك لمعرفة المقاس والسعر المناسب.';
+        const DEFAULT_HERO_DESCRIPTION = 'تصفح المنيو الكامل بالأسعار المحدثة لمخبوزات وحلويات New Cookies منذ 2017 — استعرض أسعار الربع والنص والكيلو وتشكيلة التورت والنواعم الطازجة.';
 
         let storeSettings = {
             announcementText: 'مخبوزات وحلويات طازجة يومياً من الفرن • أهلاً بكم في فروع حلواني New Cookies',
@@ -1591,18 +1421,6 @@
             openHour: 9,
             closeHour: 24
         };
-
-        // Cake Configurator State
-        const CAKE_SHAPES = [
-            { id: 'round',  label: 'مدورة',         image: CUSTOM_PRODUCT_PHOTOS['تورتة مدورة كبيرة'] },
-            { id: 'heart',  label: 'قلب',           image: CUSTOM_PRODUCT_PHOTOS['تورتة قلب كبير'] },
-            { id: 'square', label: 'مربعة/مستطيلة', image: CUSTOM_PRODUCT_PHOTOS['تورتة 30X30'] },
-            { id: 'fudge',  label: 'فادج خاص',      image: CUSTOM_PRODUCT_PHOTOS['تورتة فادج'] }
-        ];
-        const CAKE_FLAVORS = ['شوكولاتة', 'فانيليا', 'نص ونص', 'فواكه', 'ريد فيلفيت'];
-        let selectedCakeShape = 'round';
-        let selectedCakeSizeName = 'تورتة مدورة وسط';
-        let selectedCakeFlavor = 'نص ونص';
 
         // Admin & Modal State
         let isAdminAuthenticated = false;
@@ -2346,159 +2164,7 @@
         }
 
         /* =====================================================================
-           7. INTERACTIVE CAKE CONFIGURATOR (صمّم تورتة مناسبتك)
-           ===================================================================== */
-        function getCakeSizesForShape(shapeId) {
-            const cakeLookup = (name, fallbackPrice) => {
-                const live = menuItems.find(i => i.category === 'cakes' && i.name === name);
-                return { name, price: live ? live.price : fallbackPrice };
-            };
-
-            if (shapeId === 'round') {
-                return [
-                    cakeLookup('تورتة مقاس 20', 225),
-                    cakeLookup('تورتة مقاس 22', 265),
-                    cakeLookup('تورتة مدورة وسط', 310),
-                    cakeLookup('تورتة مدورة كبيرة', 385)
-                ];
-            }
-            if (shapeId === 'heart') {
-                return [
-                    cakeLookup('تورتة قلب وسط', 310),
-                    cakeLookup('تورتة قلب كبير', 410)
-                ];
-            }
-            if (shapeId === 'square') {
-                return [
-                    cakeLookup('تورتة 25X25', 450),
-                    cakeLookup('تورتة 30X30', 570),
-                    cakeLookup('تورتة 40X30', 770),
-                    cakeLookup('تورتة 40X40', 940),
-                    cakeLookup('تورتة 60X40', 1350)
-                ];
-            }
-            return [cakeLookup('تورتة فادج', 450)];
-        }
-
-        function openCakeConfigurator() {
-            renderCakeConfiguratorOptions();
-            updateCakePreview();
-            const modal = document.getElementById('cake-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeCakeConfigurator() {
-            const modal = document.getElementById('cake-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function selectCakeShape(shapeId) {
-            selectedCakeShape = shapeId;
-            const sizes = getCakeSizesForShape(shapeId);
-            selectedCakeSizeName = sizes[0].name;
-            renderCakeConfiguratorOptions();
-            updateCakePreview();
-        }
-
-        function selectCakeSize(sizeName) {
-            selectedCakeSizeName = sizeName;
-            renderCakeConfiguratorOptions();
-            updateCakePreview();
-        }
-
-        function selectCakeFlavor(flavor) {
-            selectedCakeFlavor = flavor;
-            renderCakeConfiguratorOptions();
-            updateCakePreview();
-        }
-
-        function renderCakeConfiguratorOptions() {
-            const shapeEl = document.getElementById('cake-shape-options');
-            shapeEl.innerHTML = CAKE_SHAPES.map(s => `
-                <button
-                    type="button"
-                    data-action="cake-shape" data-val="${escapeHtml(s.id)}"
-                    class="py-2.5 px-3 rounded-xl text-xs font-bold border transition-all ${selectedCakeShape === s.id ? 'bg-brandPurple text-white border-brandPurple shadow' : 'bg-white text-brandPurple border-brandGold/40 hover:border-brandPurple'}"
-                >${s.label}</button>
-            `).join('');
-
-            const sizes = getCakeSizesForShape(selectedCakeShape);
-            if (!sizes.some(s => s.name === selectedCakeSizeName)) {
-                selectedCakeSizeName = sizes[0].name;
-            }
-            const sizeEl = document.getElementById('cake-size-options');
-            sizeEl.innerHTML = sizes.map(s => `
-                <button
-                    type="button"
-                    data-action="cake-size" data-val="${escapeHtml(s.name)}"
-                    class="py-2.5 px-3 rounded-xl text-xs font-bold border flex items-center justify-between transition-all ${selectedCakeSizeName === s.name ? 'bg-brandGold text-brandPurple-dark border-brandPurple' : 'bg-white text-brandPurple border-brandGold/40 hover:border-brandPurple'}"
-                >
-                    <span>${escapeHtml(s.name)}</span>
-                    <span class="font-num">${s.price} ج.م</span>
-                </button>
-            `).join('');
-
-            const flavorEl = document.getElementById('cake-flavor-options');
-            flavorEl.innerHTML = CAKE_FLAVORS.map(f => `
-                <button
-                    type="button"
-                    data-action="cake-flavor" data-val="${escapeHtml(f)}"
-                    class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${selectedCakeFlavor === f ? 'bg-brandPurple text-brandGold border-brandPurple' : 'bg-white text-brandPurple border-brandGold/40 hover:border-brandPurple'}"
-                >${f}</button>
-            `).join('');
-        }
-
-        function getCurrentConfiguredCake() {
-            const shapeObj = CAKE_SHAPES.find(s => s.id === selectedCakeShape) || CAKE_SHAPES[0];
-            const sizes = getCakeSizesForShape(selectedCakeShape);
-            const sizeObj = sizes.find(s => s.name === selectedCakeSizeName) || sizes[0];
-            const message = (document.getElementById('cake-text-input')?.value || '').trim();
-
-            return {
-                shapeLabel: shapeObj.label,
-                image: shapeObj.image,
-                sizeName: sizeObj.name,
-                price: sizeObj.price,
-                flavor: selectedCakeFlavor,
-                message: message || 'بدون كتابة',
-                displayMsg: message || 'عيد ميلاد سعيد'
-            };
-        }
-
-        function updateCakePreview() {
-            const c = getCurrentConfiguredCake();
-            const img = document.getElementById('cake-preview-img');
-            delete img.dataset.fallbackApplied;
-            img.alt = c.sizeName;
-            img.src = c.image;
-
-            document.getElementById('cake-live-message').textContent = c.displayMsg;
-            document.getElementById('cake-summary-size').textContent = `${c.sizeName} (${c.shapeLabel})`;
-            document.getElementById('cake-summary-flavor').textContent = c.flavor;
-            document.getElementById('cake-summary-price').textContent = c.price;
-        }
-
-        function copyConfiguredCakeSpecs() {
-            const c = getCurrentConfiguredCake();
-            const text =
-                `تصميم تورتة — حلواني New Cookies\n` +
-                `• المقاس: ${c.sizeName} (${c.shapeLabel})\n` +
-                `• النكهة: ${c.flavor}\n` +
-                `• الكتابة على التورتة: ${c.message}\n` +
-                `• السعر: ${c.price} ج.م`;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text)
-                    .then(() => showToast('تم نسخ مواصفات التورتة بنجاح!'))
-                    .catch(() => showToast('تعذر النسخ التلقائي من المتصفح', 'error'));
-            } else {
-                showToast('المتصفح لا يدعم النسخ التلقائي', 'info');
-            }
-        }
-
-        /* =====================================================================
-           8. LIGHTBOX MODAL (DISPLAY ONLY)
+           7. LIGHTBOX MODAL (DISPLAY ONLY)
            ===================================================================== */
         function getItemSmartTags(item, weightVal) {
             const n = item.name || '';
@@ -3848,15 +3514,6 @@
                     case 'select-weight':
                         selectCardWeight(el.dataset.witem, Number(el.dataset.wval));
                         break;
-                    case 'cake-shape':
-                        selectCakeShape(el.dataset.val);
-                        break;
-                    case 'cake-size':
-                        selectCakeSize(el.dataset.val);
-                        break;
-                    case 'cake-flavor':
-                        selectCakeFlavor(el.dataset.val);
-                        break;
                     case 'edit-image':
                         openImageEditor(el.dataset.id);
                         break;
@@ -3914,7 +3571,6 @@
                     ['confirm-modal', closeConfirmModal],
                     ['image-editor-modal', closeImageEditor],
                     ['lightbox-modal', closeLightbox],
-                    ['cake-modal', closeCakeConfigurator],
                     ['admin-modal', closeAdminModal]
                 ];
                 for (const [id, fn] of closers) {
