@@ -31,6 +31,7 @@ function sendRenderedIndex(req, res, indexPath) {
   const html = renderIndexHtml(rawHtml, origin, req.originalUrl || '/');
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
   return res.send(html);
 }
 
@@ -61,6 +62,11 @@ export function createApp(rootDir = __dirname) {
       express.static(publicDir, {
         dotfiles: 'deny',
         maxAge: '1h',
+        setHeaders: (res, filePath) => {
+          if (/\.(js|json|html)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
       })
     );
   }

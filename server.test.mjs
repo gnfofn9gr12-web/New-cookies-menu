@@ -226,3 +226,116 @@ test('Static build produces Vercel-ready dist/ with index.html, public assets, a
   }
 });
 
+test('Cake ordering matches exact size sequence even from scrambled Firebase keys, and hero collage is removed', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync('index.html', 'utf8');
+  assert.ok(!html.includes('data-hydrate-photo="قطعة كرواسون حلو"'), '4-photo hero showcase should be removed');
+
+  // Simulate exact scrambled Firebase RTDB key order (item_100..108 before item_97..99)
+  const scrambledCakes = [
+    { id: 'item_100', name: 'تورتة مدورة كبيرة', category: 'cakes', price: 385 },
+    { id: 'item_101', name: 'تورتة قلب وسط', category: 'cakes', price: 310 },
+    { id: 'item_102', name: 'تورتة قلب كبير', category: 'cakes', price: 410 },
+    { id: 'item_103', name: 'تورتة فادج', category: 'cakes', price: 450 },
+    { id: 'item_104', name: 'تورتة 25X25', category: 'cakes', price: 450 },
+    { id: 'item_105', name: 'تورتة 30X30', category: 'cakes', price: 570 },
+    { id: 'item_106', name: 'تورتة 40X30', category: 'cakes', price: 770 },
+    { id: 'item_107', name: 'تورتة 40X40', category: 'cakes', price: 940 },
+    { id: 'item_108', name: 'تورتة 60X40', category: 'cakes', price: 1350 },
+    { id: 'item_97', name: 'تورتة مقاس 20', category: 'cakes', price: 225 },
+    { id: 'item_98', name: 'تورتة مقاس 22', category: 'cakes', price: 265 },
+    { id: 'item_99', name: 'تورتة مدورة وسط', category: 'cakes', price: 310 }
+  ];
+
+  const sorted = helpers.sortMenuItemsDefault(scrambledCakes, [{ id: 'cakes', name: 'التورت' }]);
+  assert.deepEqual(
+    sorted.map((c) => c.name),
+    [
+      'تورتة مقاس 20',
+      'تورتة مقاس 22',
+      'تورتة مدورة وسط',
+      'تورتة مدورة كبيرة',
+      'تورتة قلب وسط',
+      'تورتة قلب كبير',
+      'تورتة فادج',
+      'تورتة 25X25',
+      'تورتة 30X30',
+      'تورتة 40X30',
+      'تورتة 40X40',
+      'تورتة 60X40'
+    ]
+  );
+});
+
+test('Admin can reorder cakes or products in any category via arrows or exact position', () => {
+  const cats = [
+    { id: 'bakery', name: 'المخبوزات' },
+    { id: 'cakes', name: 'التورت' }
+  ];
+  const initialItems = [
+    { id: 'item_1', name: 'علبة ميني بوكس', category: 'bakery', price: 20 },
+    { id: 'item_2', name: 'باتيه جبنة', category: 'bakery', price: 25 },
+    { id: 'item_3', name: 'كرواسون سادة', category: 'bakery', price: 30 },
+    { id: 'item_97', name: 'تورتة مقاس 20', category: 'cakes', price: 225 },
+    { id: 'item_98', name: 'تورتة مقاس 22', category: 'cakes', price: 265 },
+    { id: 'item_103', name: 'تورتة فادج', category: 'cakes', price: 450 }
+  ];
+
+  // Move 'تورتة مقاس 22' up above 'تورتة مقاس 20'
+  const r1 = helpers.reorderItemInCategory(initialItems, cats, 'item_98', -1);
+  assert.equal(r1.ok, true);
+  assert.equal(r1.newPosition, 1);
+  assert.deepEqual(
+    r1.items.filter((i) => i.category === 'cakes').map((i) => i.name),
+    ['تورتة مقاس 22', 'تورتة مقاس 20', 'تورتة فادج']
+  );
+
+  // Moving top item further up is a clean no-op
+  const rTop = helpers.reorderItemInCategory(r1.items, cats, 'item_98', -1);
+  assert.equal(rTop.ok, false);
+
+  // Jump 'تورتة فادج' directly to position #1 inside cakes without affecting bakery
+  const rJump = helpers.moveItemToPositionInCategory(r1.items, cats, 'item_103', 1);
+  assert.equal(rJump.ok, true);
+  assert.equal(rJump.newPosition, 1);
+  assert.deepEqual(
+    rJump.items.filter((i) => i.category === 'cakes').map((i) => i.name),
+    ['تورتة فادج', 'تورتة مقاس 22', 'تورتة مقاس 20']
+  );
+  assert.deepEqual(
+    rJump.items.filter((i) => i.category === 'bakery').map((i) => i.name),
+    ['علبة ميني بوكس', 'باتيه جبنة', 'كرواسون سادة']
+  );
+
+  // Move 'كرواسون سادة' up inside bakery and verify scrambled Firebase reload preserves sortOrder
+  const rBak = helpers.reorderItemInCategory(rJump.items, cats, 'item_3', -1);
+  assert.equal(rBak.ok, true);
+  const scrambled = rBak.items.slice().reverse();
+  const rehydrated = helpers.sortMenuItemsDefault(scrambled, cats);
+  assert.deepEqual(
+    rehydrated.filter((i) => i.category === 'bakery').map((i) => i.name),
+    ['علبة ميني بوكس', 'كرواسون سادة', 'باتيه جبنة']
+  );
+  assert.deepEqual(
+    rehydrated.filter((i) => i.category === 'cakes').map((i) => i.name),
+    ['تورتة فادج', 'تورتة مقاس 22', 'تورتة مقاس 20']
+  );
+});
+
+test('Red heart emoji helpers normalize bare hearts and segment them cleanly for red color rendering', () => {
+  assert.equal(helpers.normalizeRedHearts('أهلاً بكم \u2764 نيو كوكيز'), 'أهلاً بكم \u2764\uFE0F نيو كوكيز');
+  assert.equal(helpers.normalizeRedHearts('أهلاً بكم \u2764\uFE0F نيو كوكيز'), 'أهلاً بكم \u2764\uFE0F نيو كوكيز');
+
+  const segs = helpers.splitHeartEmojiSegments('نيو كوكيز \u2764 وبكل حب \u2764\uFE0F و \u2665 و 💜');
+  assert.deepEqual(segs, [
+    { type: 'text', value: 'نيو كوكيز ' },
+    { type: 'red-heart', value: '\u2764\uFE0F' },
+    { type: 'text', value: ' وبكل حب ' },
+    { type: 'red-heart', value: '\u2764\uFE0F' },
+    { type: 'text', value: ' و ' },
+    { type: 'red-heart', value: '\u2764\uFE0F' },
+    { type: 'text', value: ' و 💜' }
+  ]);
+  assert.deepEqual(helpers.splitHeartEmojiSegments(''), []);
+});
+

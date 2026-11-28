@@ -1,8 +1,8 @@
-const CACHE_NAME = 'new-cookies-shell-v1';
+const CACHE_NAME = 'new-cookies-shell-v2';
 const ASSETS_TO_CACHE = [
   '/',
   '/manifest.json',
-  '/js/store-helpers.js',
+  '/js/store-helpers.js?v=20261129',
   '/assets/aistudio/IMG_20261128_233421_009_99c3f413.jpg'
 ];
 

@@ -163,6 +163,169 @@
     };
   }
 
+  function normalizeCakeNameForRank(name) {
+    return String(name || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[×*xX]/g, 'x')
+      .replace(/\s+/g, ' ');
+  }
+
+  function getCakeDisplayRank(name) {
+    const n = normalizeCakeNameForRank(name);
+    if (!n) return 999;
+    if (/(?:^|\s|مقاس\s*)20(?:\s*سم|$|\s)/.test(n) && !/x/.test(n)) return 0;
+    if (/(?:^|\s|مقاس\s*)22(?:\s*سم|$|\s)/.test(n) && !/x/.test(n)) return 1;
+    if (/مدور[ةه]?\s*وسط/.test(n)) return 2;
+    if (/مدور[ةه]?\s*كبير[ةه]?/.test(n)) return 3;
+    if (/قلب\s*وسط/.test(n)) return 4;
+    if (/قلب\s*كبير[ةه]?/.test(n)) return 5;
+    if (/فادج/.test(n)) return 6;
+    if (/25\s*x\s*25/.test(n)) return 7;
+    if (/30\s*x\s*30/.test(n)) return 8;
+    if (/(?:30\s*x\s*40|40\s*x\s*30)/.test(n)) return 9;
+    if (/40\s*x\s*40/.test(n)) return 10;
+    if (/(?:40\s*x\s*60|60\s*x\s*40)/.test(n)) return 11;
+    return 999;
+  }
+
+  function extractNumericItemOrder(id) {
+    const match = String(id || '').match(/(\d+)$/);
+    return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+  }
+
+  function hasExplicitSortOrder(item) {
+    return item && item.sortOrder !== undefined && item.sortOrder !== null && item.sortOrder !== '' && Number.isFinite(Number(item.sortOrder));
+  }
+
+  function sortMenuItemsDefault(items, categories) {
+    const list = Array.isArray(items) ? items : [];
+    const catOrder = new Map((Array.isArray(categories) ? categories : []).map((c, idx) => [c.id, idx]));
+    return list
+      .map((item, idx) => ({ item, idx }))
+      .sort((a, b) => {
+        const ai = catOrder.has(a.item.category) ? catOrder.get(a.item.category) : 999;
+        const bi = catOrder.has(b.item.category) ? catOrder.get(b.item.category) : 999;
+        if (ai !== bi) return ai - bi;
+
+        const aHas = hasExplicitSortOrder(a.item);
+        const bHas = hasExplicitSortOrder(b.item);
+        if (aHas && bHas) {
+          const diff = Number(a.item.sortOrder) - Number(b.item.sortOrder);
+          if (diff !== 0) return diff;
+        } else if (aHas !== bHas) {
+          return aHas ? -1 : 1;
+        }
+
+        if (a.item.category === 'cakes' && b.item.category === 'cakes') {
+          const ar = getCakeDisplayRank(a.item.name);
+          const br = getCakeDisplayRank(b.item.name);
+          if (ar !== br) return ar - br;
+        }
+        const an = extractNumericItemOrder(a.item.id);
+        const bn = extractNumericItemOrder(b.item.id);
+        if (an !== bn) return an - bn;
+        return a.idx - b.idx;
+      })
+      .map((entry) => entry.item);
+  }
+
+  function reorderItemInCategory(items, categories, itemId, direction) {
+    const list = Array.isArray(items) ? items.slice() : [];
+    const target = list.find((i) => i && i.id === itemId);
+    if (!target) {
+      return { ok: false, items: list };
+    }
+    const catId = target.category;
+    const catItems = sortMenuItemsDefault(
+      list.filter((i) => i && i.category === catId),
+      categories
+    );
+    const idx = catItems.findIndex((i) => i.id === itemId);
+    const newIdx = idx + Number(direction || 0);
+    if (idx < 0 || newIdx < 0 || newIdx >= catItems.length) {
+      return { ok: false, items: list };
+    }
+    const swapped = catItems.slice();
+    const tmp = swapped[idx];
+    swapped[idx] = swapped[newIdx];
+    swapped[newIdx] = tmp;
+
+    const orderById = new Map(swapped.map((item, pos) => [item.id, pos]));
+    const updated = list.map((item) =>
+      orderById.has(item.id) ? { ...item, sortOrder: orderById.get(item.id) } : item
+    );
+    return {
+      ok: true,
+      items: sortMenuItemsDefault(updated, categories),
+      movedItem: { ...tmp, sortOrder: newIdx },
+      newPosition: newIdx + 1,
+      totalInCategory: swapped.length
+    };
+  }
+
+  function moveItemToPositionInCategory(items, categories, itemId, targetPosition1Based) {
+    const list = Array.isArray(items) ? items.slice() : [];
+    const target = list.find((i) => i && i.id === itemId);
+    if (!target) {
+      return { ok: false, items: list };
+    }
+    const catId = target.category;
+    const catItems = sortMenuItemsDefault(
+      list.filter((i) => i && i.category === catId),
+      categories
+    );
+    const idx = catItems.findIndex((i) => i.id === itemId);
+    if (idx < 0) {
+      return { ok: false, items: list };
+    }
+    const parsed = Math.round(Number(targetPosition1Based));
+    if (!Number.isFinite(parsed)) {
+      return { ok: false, items: list };
+    }
+    const clampedIdx = Math.max(0, Math.min(catItems.length - 1, parsed - 1));
+    if (clampedIdx === idx) {
+      return { ok: false, items: list };
+    }
+    const reordered = catItems.slice();
+    const [moved] = reordered.splice(idx, 1);
+    reordered.splice(clampedIdx, 0, moved);
+
+    const orderById = new Map(reordered.map((item, pos) => [item.id, pos]));
+    const updated = list.map((item) =>
+      orderById.has(item.id) ? { ...item, sortOrder: orderById.get(item.id) } : item
+    );
+    return {
+      ok: true,
+      items: sortMenuItemsDefault(updated, categories),
+      movedItem: { ...moved, sortOrder: clampedIdx },
+      newPosition: clampedIdx + 1,
+      totalInCategory: reordered.length
+    };
+  }
+
+  function normalizeRedHearts(text) {
+    return String(text || '').replace(/\u2764(?!\uFE0F)/g, '\u2764\uFE0F');
+  }
+
+  function splitHeartEmojiSegments(text) {
+    const raw = String(text || '');
+    if (!raw) return [];
+    const parts = raw.split(/(\u2764\uFE0F?(?!\u200D)|\u2665\uFE0F?(?!\u200D))/g);
+    const segments = [];
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      if (!part) continue;
+      if (/^(?:\u2764|\u2665)\uFE0F?$/.test(part)) {
+        segments.push({ type: 'red-heart', value: '\u2764\uFE0F' });
+      } else {
+        segments.push({ type: 'text', value: part });
+      }
+    }
+    return segments;
+  }
+
   const api = {
     VALID_STATUSES,
     normalizeItemStatus,
@@ -174,7 +337,14 @@
     getStoreHoursLabels,
     reorderCategories,
     createCategoryEntry,
-    deleteCategoryEntry
+    deleteCategoryEntry,
+    getCakeDisplayRank,
+    extractNumericItemOrder,
+    sortMenuItemsDefault,
+    reorderItemInCategory,
+    moveItemToPositionInCategory,
+    normalizeRedHearts,
+    splitHeartEmojiSegments
   };
 
   root.NewCookiesHelpers = api;
@@ -182,3 +352,4 @@
     module.exports = api;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : window);
+
